@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "c66bf0bc4871a88502193fa40ffe2633affa0fa4"
+    "commit": "d3bebbd37e0b491def52fbf7777fee765a073768"
   },
   "groups": {
     "sys/alloc": {
@@ -50331,12 +50331,12 @@
           "name": "git_submodule_add_setup",
           "location": {
             "file": "submodule.h",
-            "line": 306,
+            "line": 307,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "0 on success, GIT_EEXISTS if submodule already exists,\n         -1 on other errors."
+            "comment": "0 on success, GIT_EEXISTS if submodule already exists,\n         GIT_EBAREREPO if the repository has no working directory,\n         -1 on other errors."
           },
           "params": [
             {
@@ -50383,7 +50383,7 @@
           "name": "git_submodule_clone",
           "location": {
             "file": "submodule.h",
-            "line": 324,
+            "line": 325,
             "column": 17
           },
           "returns": {
@@ -50421,7 +50421,7 @@
           "name": "git_submodule_add_finalize",
           "location": {
             "file": "submodule.h",
-            "line": 340,
+            "line": 341,
             "column": 17
           },
           "returns": {
@@ -50447,7 +50447,7 @@
           "name": "git_submodule_add_to_index",
           "location": {
             "file": "submodule.h",
-            "line": 352,
+            "line": 353,
             "column": 17
           },
           "returns": {
@@ -50478,7 +50478,7 @@
           "name": "git_submodule_owner",
           "location": {
             "file": "submodule.h",
-            "line": 367,
+            "line": 368,
             "column": 30
           },
           "returns": {
@@ -50504,7 +50504,7 @@
           "name": "git_submodule_name",
           "location": {
             "file": "submodule.h",
-            "line": 375,
+            "line": 376,
             "column": 26
           },
           "returns": {
@@ -50529,7 +50529,7 @@
           "name": "git_submodule_path",
           "location": {
             "file": "submodule.h",
-            "line": 386,
+            "line": 387,
             "column": 26
           },
           "returns": {
@@ -50555,7 +50555,7 @@
           "name": "git_submodule_url",
           "location": {
             "file": "submodule.h",
-            "line": 394,
+            "line": 395,
             "column": 26
           },
           "returns": {
@@ -50580,7 +50580,7 @@
           "name": "git_submodule_resolve_url",
           "location": {
             "file": "submodule.h",
-            "line": 404,
+            "line": 405,
             "column": 17
           },
           "returns": {
@@ -50617,7 +50617,7 @@
           "name": "git_submodule_branch",
           "location": {
             "file": "submodule.h",
-            "line": 412,
+            "line": 413,
             "column": 26
           },
           "returns": {
@@ -50642,7 +50642,7 @@
           "name": "git_submodule_set_branch",
           "location": {
             "file": "submodule.h",
-            "line": 425,
+            "line": 426,
             "column": 17
           },
           "returns": {
@@ -50680,7 +50680,7 @@
           "name": "git_submodule_set_url",
           "location": {
             "file": "submodule.h",
-            "line": 439,
+            "line": 440,
             "column": 17
           },
           "returns": {
@@ -50718,7 +50718,7 @@
           "name": "git_submodule_index_id",
           "location": {
             "file": "submodule.h",
-            "line": 447,
+            "line": 448,
             "column": 29
           },
           "returns": {
@@ -50743,7 +50743,7 @@
           "name": "git_submodule_head_id",
           "location": {
             "file": "submodule.h",
-            "line": 455,
+            "line": 456,
             "column": 29
           },
           "returns": {
@@ -50768,7 +50768,7 @@
           "name": "git_submodule_wd_id",
           "location": {
             "file": "submodule.h",
-            "line": 468,
+            "line": 469,
             "column": 29
           },
           "returns": {
@@ -50794,7 +50794,7 @@
           "name": "git_submodule_ignore",
           "location": {
             "file": "submodule.h",
-            "line": 493,
+            "line": 494,
             "column": 36
           },
           "returns": {
@@ -50821,7 +50821,7 @@
           "name": "git_submodule_set_ignore",
           "location": {
             "file": "submodule.h",
-            "line": 506,
+            "line": 507,
             "column": 17
           },
           "returns": {
@@ -50860,7 +50860,7 @@
           "name": "git_submodule_update_strategy",
           "location": {
             "file": "submodule.h",
-            "line": 521,
+            "line": 522,
             "column": 36
           },
           "returns": {
@@ -50886,7 +50886,7 @@
           "name": "git_submodule_set_update",
           "location": {
             "file": "submodule.h",
-            "line": 534,
+            "line": 535,
             "column": 17
           },
           "returns": {
@@ -50925,7 +50925,7 @@
           "name": "git_submodule_fetch_recurse_submodules",
           "location": {
             "file": "submodule.h",
-            "line": 551,
+            "line": 552,
             "column": 37
           },
           "returns": {
@@ -50952,7 +50952,7 @@
           "name": "git_submodule_set_fetch_recurse_submodules",
           "location": {
             "file": "submodule.h",
-            "line": 564,
+            "line": 565,
             "column": 17
           },
           "returns": {
@@ -50991,7 +50991,7 @@
           "name": "git_submodule_init",
           "location": {
             "file": "submodule.h",
-            "line": 582,
+            "line": 583,
             "column": 17
           },
           "returns": {
@@ -51023,7 +51023,7 @@
           "name": "git_submodule_repo_init",
           "location": {
             "file": "submodule.h",
-            "line": 597,
+            "line": 598,
             "column": 17
           },
           "returns": {
@@ -51061,7 +51061,7 @@
           "name": "git_submodule_sync",
           "location": {
             "file": "submodule.h",
-            "line": 613,
+            "line": 614,
             "column": 17
           },
           "returns": {
@@ -51087,7 +51087,7 @@
           "name": "git_submodule_open",
           "location": {
             "file": "submodule.h",
-            "line": 627,
+            "line": 628,
             "column": 17
           },
           "returns": {
@@ -51119,7 +51119,7 @@
           "name": "git_submodule_reload",
           "location": {
             "file": "submodule.h",
-            "line": 641,
+            "line": 642,
             "column": 17
           },
           "returns": {
@@ -51151,7 +51151,7 @@
           "name": "git_submodule_status",
           "location": {
             "file": "submodule.h",
-            "line": 657,
+            "line": 658,
             "column": 17
           },
           "returns": {
@@ -51196,7 +51196,7 @@
           "name": "git_submodule_location",
           "location": {
             "file": "submodule.h",
-            "line": 677,
+            "line": 678,
             "column": 17
           },
           "returns": {
