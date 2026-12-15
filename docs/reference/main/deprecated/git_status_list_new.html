@@ -7,11 +7,12 @@ layout: default
         <div class="apiBreadcrumb functionBreadcrumb">
           <ul>
             <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
-            <li><a href="/docs/reference/main/status/index.html">status</a></li>
+            <li><a href="/docs/reference/main/deprecated/index.html">deprecated</a></li>
           </ul>
         </div>
         <div class="apiHeader functionHeader">
           <h2 class="apiName functionName">git_status_list_new</h2>
+          <span class="apiAttribute functionAttribute apiAttributeDeprecated functionAttributeDeprecated">Deprecated</span>
 
            <script src="/js/minisearch.js"></script>
            <script src="/js/search.js"></script>
@@ -24,7 +25,7 @@ layout: default
           <div class="apiHeaderVersionSelect functionHeaderVersionSelect">
             <span>Version:</span>
             <select onChange="window.location.href = this.value">
-              <option value="/docs/reference/main/status/git_status_list_new.html" selected>main</option>
+              <option value="/docs/reference/main/deprecated/git_status_list_new.html" selected>main</option>
               <option value="/docs/reference/v2.0.0-rc.1/status/git_status_list_new.html">v2.0.0-rc.1</option>
               <option value="/docs/reference/v1.9.8/status/git_status_list_new.html">v1.9.8</option>
               <option value="/docs/reference/v1.9.7/status/git_status_list_new.html">v1.9.7</option>
@@ -145,18 +146,34 @@ layout: default
 
 
         <div class="apiDescription functionDescription">
-        <p>Gather file status information and populate the <a href="/docs/reference/main/status/git_status_list.html" class="apiLink objectLink"><code><span class="codeWord">git_status_list</span></code></a>.</p>
+        <p>Gather file status information and populate the <a href="/docs/reference/main/deprecated/git_status_list.html" class="apiLink objectLink"><code><span class="codeWord">git_status_list</span></code></a>.</p>
 
-        <p>Note that if a <code><span class="codeWord">pathspec</span></code> is given in the <a href="/docs/reference/main/status/git_status_options.html" class="apiLink structLink"><code><span class="codeWord">git_status_options</span></code></a> to filter
-the status, then the results from rename detection (if you enable it) may
-not be accurate.  To do rename detection properly, this must be called
-with no <code><span class="codeWord">pathspec</span></code> so that all files can be considered.</p>
+        <p>This function is deprecated, but there is no plan to remove this
+function at this time.</p>
 
+        </div>
+
+        <h3 class="apiDeprecationsHeader functionDeprecationsHeader">Deprecations</h3>
+        <div class="apiDeprecations functionDeprecations">
+          <ul>
+          <li>
+            Use git_status_workdir
+          </li>
+          </ul>
+        </div>
+
+        <h3 class="apiSeeHeader functionSeeHeader">See</h3>
+        <div class="apiSee functionSee">
+          <ul>
+          <li>
+            <a href="/docs/reference/main/status/git_status_workdir.html" className="apiLink functionLink">git_status_workdir</a>
+          </li>
+          </ul>
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L459" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/deprecated.h#L549" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_status_list_new(<span class="apiSignatureParameter functionSignatureParameter">git_status_list **out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_status_options *opts</span>);
@@ -164,18 +181,18 @@ with no <code><span class="codeWord">pathspec</span></code> so that all files ca
 
         <h3 class="apiParametersHeader functionParametersHeader">Parameters</h3>
         <div class="apiParameters functionParameters">
-          <div class="apiParameter functionParameter apiParameterOut functionParameterOut">
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
             <div class="apiParameterType functionParameterType">
-              <a href="/docs/reference/main/status/git_status_list.html" class="apiLink objectLink">git_status_list **</a>
+              <a href="/docs/reference/main/deprecated/git_status_list.html" class="apiLink objectLink">git_status_list **</a>
             </div>
-            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionOut functionParameterDirectionOut">
-              Out
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
             </div>
             <div class="apiParameterName functionParameterName">
               out
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>Pointer to store the status results in</p> 
+              
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
@@ -189,7 +206,7 @@ with no <code><span class="codeWord">pathspec</span></code> so that all files ca
               repo
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>Repository object</p> 
+              
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
@@ -203,7 +220,7 @@ with no <code><span class="codeWord">pathspec</span></code> so that all files ca
               opts
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>Status options structure</p> 
+              
             </div>
           </div>
         </div>
@@ -214,14 +231,14 @@ with no <code><span class="codeWord">pathspec</span></code> so that all files ca
             int
           </div>
           <div class="apiReturnDescription functionReturnDescription">
-            <p>0 on success or error code</p> 
+            
           </div>
         </div>
         <h3 class="apiVersionsHeader functionVersionsHeader">Versions</h3>
         <div class="apiVersions functionVersions">
           <ul>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
-            <a href="/docs/reference/main/status/git_status_list_new.html" class="apiVersionLink functionVersionLink">main</a>
+            <a href="/docs/reference/main/deprecated/git_status_list_new.html" class="apiVersionLink functionVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
             <a href="/docs/reference/v2.0.0-rc.1/status/git_status_list_new.html" class="apiVersionLink functionVersionLink">v2.0.0-rc.1</a>

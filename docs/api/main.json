@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "a0dac33fabc7f036cefee2fe08ef2a16c8420baa"
+    "commit": "891277888d661483ad218775af54925cda0fcc74"
   },
   "groups": {
     "sys/alloc": {
@@ -13641,12 +13641,238 @@
           "comment": "Default `git_status_opt_t` values",
           "group": "deprecated"
         },
+        "git_status_foreach": {
+          "kind": "function",
+          "name": "git_status_foreach",
+          "location": {
+            "file": "deprecated.h",
+            "line": 518,
+            "column": 17
+          },
+          "returns": {
+            "type": "int"
+          },
+          "params": [
+            {
+              "name": "repo",
+              "type": "git_repository *"
+            },
+            {
+              "name": "callback",
+              "type": "git_status_cb",
+              "referenceType": "int (*)(const char *, unsigned int, void *)"
+            },
+            {
+              "name": "payload",
+              "type": "void *"
+            }
+          ],
+          "comment": [
+            "Gather file statuses and run a callback for each one.",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_workdir_foreach"
+          ],
+          "see": [
+            "git_status_workdir_foreach"
+          ],
+          "group": "deprecated"
+        },
+        "git_status_foreach_ext": {
+          "kind": "function",
+          "name": "git_status_foreach_ext",
+          "location": {
+            "file": "deprecated.h",
+            "line": 532,
+            "column": 17
+          },
+          "returns": {
+            "type": "int"
+          },
+          "params": [
+            {
+              "name": "repo",
+              "type": "git_repository *"
+            },
+            {
+              "name": "opts",
+              "type": "const git_status_options *"
+            },
+            {
+              "name": "callback",
+              "type": "git_status_cb",
+              "referenceType": "int (*)(const char *, unsigned int, void *)"
+            },
+            {
+              "name": "payload",
+              "type": "void *"
+            }
+          ],
+          "comment": [
+            "Gather file statuses and run a callback for each one.",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_workdir_foreach"
+          ],
+          "see": [
+            "git_status_workdir_foreach"
+          ],
+          "group": "deprecated"
+        },
+        "git_status_list": {
+          "kind": "struct",
+          "name": "git_status_list",
+          "referenceName": "struct git_status",
+          "opaque": true,
+          "location": {
+            "file": "deprecated.h",
+            "line": 538,
+            "column": 27
+          },
+          "group": "deprecated",
+          "parameterTo": [
+            "git_status_list_new",
+            "git_status_list_entrycount",
+            "git_status_list_byindex",
+            "git_status_list_free"
+          ]
+        },
+        "git_status_list_new": {
+          "kind": "function",
+          "name": "git_status_list_new",
+          "location": {
+            "file": "deprecated.h",
+            "line": 549,
+            "column": 17
+          },
+          "returns": {
+            "type": "int"
+          },
+          "params": [
+            {
+              "name": "out",
+              "type": "git_status_list **"
+            },
+            {
+              "name": "repo",
+              "type": "git_repository *"
+            },
+            {
+              "name": "opts",
+              "type": "const git_status_options *"
+            }
+          ],
+          "comment": [
+            "Gather file status information and populate the `git_status_list`.",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_workdir"
+          ],
+          "see": [
+            "git_status_workdir"
+          ],
+          "group": "deprecated"
+        },
+        "git_status_list_entrycount": {
+          "kind": "function",
+          "name": "git_status_list_entrycount",
+          "location": {
+            "file": "deprecated.h",
+            "line": 563,
+            "column": 20
+          },
+          "returns": {
+            "type": "size_t"
+          },
+          "params": [
+            {
+              "name": "statuslist",
+              "type": "git_status_list *"
+            }
+          ],
+          "comment": [
+            "Gets the count of status entries in this list.",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_entrycount"
+          ],
+          "see": [
+            "git_status_entrycount"
+          ],
+          "group": "deprecated"
+        },
+        "git_status_list_byindex": {
+          "kind": "function",
+          "name": "git_status_list_byindex",
+          "location": {
+            "file": "deprecated.h",
+            "line": 575,
+            "column": 38
+          },
+          "returns": {
+            "type": "const git_status_entry *"
+          },
+          "params": [
+            {
+              "name": "statuslist",
+              "type": "git_status_list *"
+            },
+            {
+              "name": "idx",
+              "type": "size_t"
+            }
+          ],
+          "comment": [
+            "Get a pointer to one of the entries in the status list.",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_byindex"
+          ],
+          "see": [
+            "git_status_byindex"
+          ],
+          "group": "deprecated"
+        },
+        "git_status_list_free": {
+          "kind": "function",
+          "name": "git_status_list_free",
+          "location": {
+            "file": "deprecated.h",
+            "line": 588,
+            "column": 18
+          },
+          "returns": {
+            "type": "void"
+          },
+          "params": [
+            {
+              "name": "statuslist",
+              "type": "git_status_list *"
+            }
+          ],
+          "comment": [
+            "Free an existing status list",
+            "This function is deprecated, but there is no plan to remove this\n function at this time."
+          ],
+          "deprecations": [
+            "Use git_status_free"
+          ],
+          "see": [
+            "git_status_free"
+          ],
+          "group": "deprecated"
+        },
         "GITERR_NONE": {
           "kind": "macro",
           "name": "GITERR_NONE",
           "location": {
             "file": "deprecated.h",
-            "line": 523,
+            "line": 605,
             "column": 9
           },
           "value": "GIT_ERROR_NONE",
@@ -13658,7 +13884,7 @@
           "name": "GITERR_NOMEMORY",
           "location": {
             "file": "deprecated.h",
-            "line": 525,
+            "line": 607,
             "column": 9
           },
           "value": "GIT_ERROR_NOMEMORY",
@@ -13670,7 +13896,7 @@
           "name": "GITERR_OS",
           "location": {
             "file": "deprecated.h",
-            "line": 527,
+            "line": 609,
             "column": 9
           },
           "value": "GIT_ERROR_OS",
@@ -13682,7 +13908,7 @@
           "name": "GITERR_INVALID",
           "location": {
             "file": "deprecated.h",
-            "line": 529,
+            "line": 611,
             "column": 9
           },
           "value": "GIT_ERROR_INVALID",
@@ -13694,7 +13920,7 @@
           "name": "GITERR_REFERENCE",
           "location": {
             "file": "deprecated.h",
-            "line": 531,
+            "line": 613,
             "column": 9
           },
           "value": "GIT_ERROR_REFERENCE",
@@ -13706,7 +13932,7 @@
           "name": "GITERR_ZLIB",
           "location": {
             "file": "deprecated.h",
-            "line": 533,
+            "line": 615,
             "column": 9
           },
           "value": "GIT_ERROR_ZLIB",
@@ -13718,7 +13944,7 @@
           "name": "GITERR_REPOSITORY",
           "location": {
             "file": "deprecated.h",
-            "line": 535,
+            "line": 617,
             "column": 9
           },
           "value": "GIT_ERROR_REPOSITORY",
@@ -13730,7 +13956,7 @@
           "name": "GITERR_CONFIG",
           "location": {
             "file": "deprecated.h",
-            "line": 537,
+            "line": 619,
             "column": 9
           },
           "value": "GIT_ERROR_CONFIG",
@@ -13742,7 +13968,7 @@
           "name": "GITERR_REGEX",
           "location": {
             "file": "deprecated.h",
-            "line": 539,
+            "line": 621,
             "column": 9
           },
           "value": "GIT_ERROR_REGEX",
@@ -13754,7 +13980,7 @@
           "name": "GITERR_ODB",
           "location": {
             "file": "deprecated.h",
-            "line": 541,
+            "line": 623,
             "column": 9
           },
           "value": "GIT_ERROR_ODB",
@@ -13766,7 +13992,7 @@
           "name": "GITERR_INDEX",
           "location": {
             "file": "deprecated.h",
-            "line": 543,
+            "line": 625,
             "column": 9
           },
           "value": "GIT_ERROR_INDEX",
@@ -13778,7 +14004,7 @@
           "name": "GITERR_OBJECT",
           "location": {
             "file": "deprecated.h",
-            "line": 545,
+            "line": 627,
             "column": 9
           },
           "value": "GIT_ERROR_OBJECT",
@@ -13790,7 +14016,7 @@
           "name": "GITERR_NET",
           "location": {
             "file": "deprecated.h",
-            "line": 547,
+            "line": 629,
             "column": 9
           },
           "value": "GIT_ERROR_NET",
@@ -13802,7 +14028,7 @@
           "name": "GITERR_TAG",
           "location": {
             "file": "deprecated.h",
-            "line": 549,
+            "line": 631,
             "column": 9
           },
           "value": "GIT_ERROR_TAG",
@@ -13814,7 +14040,7 @@
           "name": "GITERR_TREE",
           "location": {
             "file": "deprecated.h",
-            "line": 551,
+            "line": 633,
             "column": 9
           },
           "value": "GIT_ERROR_TREE",
@@ -13826,7 +14052,7 @@
           "name": "GITERR_INDEXER",
           "location": {
             "file": "deprecated.h",
-            "line": 553,
+            "line": 635,
             "column": 9
           },
           "value": "GIT_ERROR_INDEXER",
@@ -13838,7 +14064,7 @@
           "name": "GITERR_SSL",
           "location": {
             "file": "deprecated.h",
-            "line": 555,
+            "line": 637,
             "column": 9
           },
           "value": "GIT_ERROR_SSL",
@@ -13850,7 +14076,7 @@
           "name": "GITERR_SUBMODULE",
           "location": {
             "file": "deprecated.h",
-            "line": 557,
+            "line": 639,
             "column": 9
           },
           "value": "GIT_ERROR_SUBMODULE",
@@ -13862,7 +14088,7 @@
           "name": "GITERR_THREAD",
           "location": {
             "file": "deprecated.h",
-            "line": 559,
+            "line": 641,
             "column": 9
           },
           "value": "GIT_ERROR_THREAD",
@@ -13874,7 +14100,7 @@
           "name": "GITERR_STASH",
           "location": {
             "file": "deprecated.h",
-            "line": 561,
+            "line": 643,
             "column": 9
           },
           "value": "GIT_ERROR_STASH",
@@ -13886,7 +14112,7 @@
           "name": "GITERR_CHECKOUT",
           "location": {
             "file": "deprecated.h",
-            "line": 563,
+            "line": 645,
             "column": 9
           },
           "value": "GIT_ERROR_CHECKOUT",
@@ -13898,7 +14124,7 @@
           "name": "GITERR_FETCHHEAD",
           "location": {
             "file": "deprecated.h",
-            "line": 565,
+            "line": 647,
             "column": 9
           },
           "value": "GIT_ERROR_FETCHHEAD",
@@ -13910,7 +14136,7 @@
           "name": "GITERR_MERGE",
           "location": {
             "file": "deprecated.h",
-            "line": 567,
+            "line": 649,
             "column": 9
           },
           "value": "GIT_ERROR_MERGE",
@@ -13922,7 +14148,7 @@
           "name": "GITERR_SSH",
           "location": {
             "file": "deprecated.h",
-            "line": 569,
+            "line": 651,
             "column": 9
           },
           "value": "GIT_ERROR_SSH",
@@ -13934,7 +14160,7 @@
           "name": "GITERR_FILTER",
           "location": {
             "file": "deprecated.h",
-            "line": 571,
+            "line": 653,
             "column": 9
           },
           "value": "GIT_ERROR_FILTER",
@@ -13946,7 +14172,7 @@
           "name": "GITERR_REVERT",
           "location": {
             "file": "deprecated.h",
-            "line": 573,
+            "line": 655,
             "column": 9
           },
           "value": "GIT_ERROR_REVERT",
@@ -13958,7 +14184,7 @@
           "name": "GITERR_CALLBACK",
           "location": {
             "file": "deprecated.h",
-            "line": 575,
+            "line": 657,
             "column": 9
           },
           "value": "GIT_ERROR_CALLBACK",
@@ -13970,7 +14196,7 @@
           "name": "GITERR_CHERRYPICK",
           "location": {
             "file": "deprecated.h",
-            "line": 577,
+            "line": 659,
             "column": 9
           },
           "value": "GIT_ERROR_CHERRYPICK",
@@ -13982,7 +14208,7 @@
           "name": "GITERR_DESCRIBE",
           "location": {
             "file": "deprecated.h",
-            "line": 579,
+            "line": 661,
             "column": 9
           },
           "value": "GIT_ERROR_DESCRIBE",
@@ -13994,7 +14220,7 @@
           "name": "GITERR_REBASE",
           "location": {
             "file": "deprecated.h",
-            "line": 581,
+            "line": 663,
             "column": 9
           },
           "value": "GIT_ERROR_REBASE",
@@ -14006,7 +14232,7 @@
           "name": "GITERR_FILESYSTEM",
           "location": {
             "file": "deprecated.h",
-            "line": 583,
+            "line": 665,
             "column": 9
           },
           "value": "GIT_ERROR_FILESYSTEM",
@@ -14018,7 +14244,7 @@
           "name": "GITERR_PATCH",
           "location": {
             "file": "deprecated.h",
-            "line": 585,
+            "line": 667,
             "column": 9
           },
           "value": "GIT_ERROR_PATCH",
@@ -14030,7 +14256,7 @@
           "name": "GITERR_WORKTREE",
           "location": {
             "file": "deprecated.h",
-            "line": 587,
+            "line": 669,
             "column": 9
           },
           "value": "GIT_ERROR_WORKTREE",
@@ -14042,7 +14268,7 @@
           "name": "GITERR_SHA1",
           "location": {
             "file": "deprecated.h",
-            "line": 589,
+            "line": 671,
             "column": 9
           },
           "value": "GIT_ERROR_SHA1",
@@ -14054,7 +14280,7 @@
           "name": "GIT_ERROR_SHA1",
           "location": {
             "file": "deprecated.h",
-            "line": 591,
+            "line": 673,
             "column": 9
           },
           "value": "GIT_ERROR_SHA",
@@ -14066,7 +14292,7 @@
           "name": "giterr_last",
           "location": {
             "file": "deprecated.h",
-            "line": 604,
+            "line": 686,
             "column": 31
           },
           "returns": {
@@ -14089,7 +14315,7 @@
           "name": "giterr_clear",
           "location": {
             "file": "deprecated.h",
-            "line": 616,
+            "line": 698,
             "column": 18
           },
           "returns": {
@@ -14112,7 +14338,7 @@
           "name": "giterr_set_str",
           "location": {
             "file": "deprecated.h",
-            "line": 628,
+            "line": 710,
             "column": 18
           },
           "returns": {
@@ -14145,7 +14371,7 @@
           "name": "giterr_set_oom",
           "location": {
             "file": "deprecated.h",
-            "line": 640,
+            "line": 722,
             "column": 18
           },
           "returns": {
@@ -14168,7 +14394,7 @@
           "name": "GIT_IDXENTRY_NAMEMASK",
           "location": {
             "file": "deprecated.h",
-            "line": 657,
+            "line": 739,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_NAMEMASK",
@@ -14180,7 +14406,7 @@
           "name": "GIT_IDXENTRY_STAGEMASK",
           "location": {
             "file": "deprecated.h",
-            "line": 659,
+            "line": 741,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_STAGEMASK",
@@ -14192,7 +14418,7 @@
           "name": "GIT_IDXENTRY_STAGESHIFT",
           "location": {
             "file": "deprecated.h",
-            "line": 661,
+            "line": 743,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_STAGESHIFT",
@@ -14204,7 +14430,7 @@
           "name": "GIT_IDXENTRY_EXTENDED",
           "location": {
             "file": "deprecated.h",
-            "line": 665,
+            "line": 747,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_EXTENDED",
@@ -14216,7 +14442,7 @@
           "name": "GIT_IDXENTRY_VALID",
           "location": {
             "file": "deprecated.h",
-            "line": 667,
+            "line": 749,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_VALID",
@@ -14228,7 +14454,7 @@
           "name": "GIT_IDXENTRY_STAGE(E)",
           "location": {
             "file": "deprecated.h",
-            "line": 670,
+            "line": 752,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_STAGE(E)",
@@ -14240,7 +14466,7 @@
           "name": "GIT_IDXENTRY_STAGE_SET(E,S)",
           "location": {
             "file": "deprecated.h",
-            "line": 672,
+            "line": 754,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_STAGE_SET(E,S)",
@@ -14252,7 +14478,7 @@
           "name": "GIT_IDXENTRY_INTENT_TO_ADD",
           "location": {
             "file": "deprecated.h",
-            "line": 676,
+            "line": 758,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_INTENT_TO_ADD",
@@ -14264,7 +14490,7 @@
           "name": "GIT_IDXENTRY_SKIP_WORKTREE",
           "location": {
             "file": "deprecated.h",
-            "line": 678,
+            "line": 760,
             "column": 9
           },
           "value": "GIT_INDEX_ENTRY_SKIP_WORKTREE",
@@ -14276,7 +14502,7 @@
           "name": "GIT_IDXENTRY_EXTENDED_FLAGS",
           "location": {
             "file": "deprecated.h",
-            "line": 680,
+            "line": 762,
             "column": 9
           },
           "value": "(GIT_INDEX_ENTRY_INTENT_TO_ADD | GIT_INDEX_ENTRY_SKIP_WORKTREE)",
@@ -14288,7 +14514,7 @@
           "name": "GIT_IDXENTRY_EXTENDED2",
           "location": {
             "file": "deprecated.h",
-            "line": 682,
+            "line": 764,
             "column": 9
           },
           "value": "(1 << 15)",
@@ -14300,7 +14526,7 @@
           "name": "GIT_IDXENTRY_UPDATE",
           "location": {
             "file": "deprecated.h",
-            "line": 684,
+            "line": 766,
             "column": 9
           },
           "value": "(1 << 0)",
@@ -14312,7 +14538,7 @@
           "name": "GIT_IDXENTRY_REMOVE",
           "location": {
             "file": "deprecated.h",
-            "line": 686,
+            "line": 768,
             "column": 9
           },
           "value": "(1 << 1)",
@@ -14324,7 +14550,7 @@
           "name": "GIT_IDXENTRY_UPTODATE",
           "location": {
             "file": "deprecated.h",
-            "line": 688,
+            "line": 770,
             "column": 9
           },
           "value": "(1 << 2)",
@@ -14336,7 +14562,7 @@
           "name": "GIT_IDXENTRY_ADDED",
           "location": {
             "file": "deprecated.h",
-            "line": 690,
+            "line": 772,
             "column": 9
           },
           "value": "(1 << 3)",
@@ -14348,7 +14574,7 @@
           "name": "GIT_IDXENTRY_HASHED",
           "location": {
             "file": "deprecated.h",
-            "line": 692,
+            "line": 774,
             "column": 9
           },
           "value": "(1 << 4)",
@@ -14360,7 +14586,7 @@
           "name": "GIT_IDXENTRY_UNHASHED",
           "location": {
             "file": "deprecated.h",
-            "line": 694,
+            "line": 776,
             "column": 9
           },
           "value": "(1 << 5)",
@@ -14372,7 +14598,7 @@
           "name": "GIT_IDXENTRY_WT_REMOVE",
           "location": {
             "file": "deprecated.h",
-            "line": 696,
+            "line": 778,
             "column": 9
           },
           "value": "(1 << 6)",
@@ -14384,7 +14610,7 @@
           "name": "GIT_IDXENTRY_CONFLICTED",
           "location": {
             "file": "deprecated.h",
-            "line": 698,
+            "line": 780,
             "column": 9
           },
           "value": "(1 << 7)",
@@ -14396,7 +14622,7 @@
           "name": "GIT_IDXENTRY_UNPACKED",
           "location": {
             "file": "deprecated.h",
-            "line": 700,
+            "line": 782,
             "column": 9
           },
           "value": "(1 << 8)",
@@ -14408,7 +14634,7 @@
           "name": "GIT_IDXENTRY_NEW_SKIP_WORKTREE",
           "location": {
             "file": "deprecated.h",
-            "line": 702,
+            "line": 784,
             "column": 9
           },
           "value": "(1 << 9)",
@@ -14420,7 +14646,7 @@
           "name": "GIT_INDEXCAP_IGNORE_CASE",
           "location": {
             "file": "deprecated.h",
-            "line": 706,
+            "line": 788,
             "column": 9
           },
           "value": "GIT_INDEX_CAPABILITY_IGNORE_CASE",
@@ -14432,7 +14658,7 @@
           "name": "GIT_INDEXCAP_NO_FILEMODE",
           "location": {
             "file": "deprecated.h",
-            "line": 708,
+            "line": 790,
             "column": 9
           },
           "value": "GIT_INDEX_CAPABILITY_NO_FILEMODE",
@@ -14444,7 +14670,7 @@
           "name": "GIT_INDEXCAP_NO_SYMLINKS",
           "location": {
             "file": "deprecated.h",
-            "line": 710,
+            "line": 792,
             "column": 9
           },
           "value": "GIT_INDEX_CAPABILITY_NO_SYMLINKS",
@@ -14456,7 +14682,7 @@
           "name": "GIT_INDEXCAP_FROM_OWNER",
           "location": {
             "file": "deprecated.h",
-            "line": 712,
+            "line": 794,
             "column": 9
           },
           "value": "GIT_INDEX_CAPABILITY_FROM_OWNER",
@@ -14468,7 +14694,7 @@
           "name": "git_index_add_frombuffer",
           "location": {
             "file": "deprecated.h",
-            "line": 714,
+            "line": 796,
             "column": 17
           },
           "returns": {
@@ -14499,7 +14725,7 @@
           "name": "git_otype",
           "location": {
             "file": "deprecated.h",
-            "line": 732,
+            "line": 814,
             "column": 9
           },
           "value": "git_object_t",
@@ -14511,7 +14737,7 @@
           "name": "GIT_OBJ_ANY",
           "location": {
             "file": "deprecated.h",
-            "line": 735,
+            "line": 817,
             "column": 9
           },
           "value": "GIT_OBJECT_ANY",
@@ -14523,7 +14749,7 @@
           "name": "GIT_OBJ_BAD",
           "location": {
             "file": "deprecated.h",
-            "line": 737,
+            "line": 819,
             "column": 9
           },
           "value": "GIT_OBJECT_INVALID",
@@ -14535,7 +14761,7 @@
           "name": "GIT_OBJ__EXT1",
           "location": {
             "file": "deprecated.h",
-            "line": 739,
+            "line": 821,
             "column": 9
           },
           "value": "0",
@@ -14547,7 +14773,7 @@
           "name": "GIT_OBJ_COMMIT",
           "location": {
             "file": "deprecated.h",
-            "line": 741,
+            "line": 823,
             "column": 9
           },
           "value": "GIT_OBJECT_COMMIT",
@@ -14559,7 +14785,7 @@
           "name": "GIT_OBJ_TREE",
           "location": {
             "file": "deprecated.h",
-            "line": 743,
+            "line": 825,
             "column": 9
           },
           "value": "GIT_OBJECT_TREE",
@@ -14571,7 +14797,7 @@
           "name": "GIT_OBJ_BLOB",
           "location": {
             "file": "deprecated.h",
-            "line": 745,
+            "line": 827,
             "column": 9
           },
           "value": "GIT_OBJECT_BLOB",
@@ -14583,7 +14809,7 @@
           "name": "GIT_OBJ_TAG",
           "location": {
             "file": "deprecated.h",
-            "line": 747,
+            "line": 829,
             "column": 9
           },
           "value": "GIT_OBJECT_TAG",
@@ -14595,7 +14821,7 @@
           "name": "GIT_OBJ__EXT2",
           "location": {
             "file": "deprecated.h",
-            "line": 749,
+            "line": 831,
             "column": 9
           },
           "value": "5",
@@ -14607,7 +14833,7 @@
           "name": "GIT_OBJ_OFS_DELTA",
           "location": {
             "file": "deprecated.h",
-            "line": 751,
+            "line": 833,
             "column": 9
           },
           "value": "GIT_OBJECT_OFS_DELTA",
@@ -14619,7 +14845,7 @@
           "name": "GIT_OBJ_REF_DELTA",
           "location": {
             "file": "deprecated.h",
-            "line": 753,
+            "line": 835,
             "column": 9
           },
           "value": "GIT_OBJECT_REF_DELTA",
@@ -14631,7 +14857,7 @@
           "name": "git_object__size",
           "location": {
             "file": "deprecated.h",
-            "line": 767,
+            "line": 849,
             "column": 20
           },
           "returns": {
@@ -14658,7 +14884,7 @@
           "name": "git_object_typeisloose",
           "location": {
             "file": "deprecated.h",
-            "line": 777,
+            "line": 859,
             "column": 17
           },
           "returns": {
@@ -14687,7 +14913,7 @@
           "name": "git_odb_hash",
           "location": {
             "file": "deprecated.h",
-            "line": 802,
+            "line": 884,
             "column": 17
           },
           "returns": {
@@ -14734,7 +14960,7 @@
           "name": "git_odb_hashfile",
           "location": {
             "file": "deprecated.h",
-            "line": 824,
+            "line": 906,
             "column": 17
           },
           "returns": {
@@ -14775,7 +15001,7 @@
           "name": "git_remote_is_valid_name",
           "location": {
             "file": "deprecated.h",
-            "line": 848,
+            "line": 930,
             "column": 17
           },
           "returns": {
@@ -14803,7 +15029,7 @@
           "name": "git_ref_t",
           "location": {
             "file": "deprecated.h",
-            "line": 865,
+            "line": 947,
             "column": 9
           },
           "value": "git_reference_t",
@@ -14815,7 +15041,7 @@
           "name": "git_reference_normalize_t",
           "location": {
             "file": "deprecated.h",
-            "line": 867,
+            "line": 949,
             "column": 9
           },
           "value": "git_reference_format_t",
@@ -14827,7 +15053,7 @@
           "name": "GIT_REF_INVALID",
           "location": {
             "file": "deprecated.h",
-            "line": 870,
+            "line": 952,
             "column": 9
           },
           "value": "GIT_REFERENCE_INVALID",
@@ -14839,7 +15065,7 @@
           "name": "GIT_REF_OID",
           "location": {
             "file": "deprecated.h",
-            "line": 872,
+            "line": 954,
             "column": 9
           },
           "value": "GIT_REFERENCE_DIRECT",
@@ -14851,7 +15077,7 @@
           "name": "GIT_REF_SYMBOLIC",
           "location": {
             "file": "deprecated.h",
-            "line": 874,
+            "line": 956,
             "column": 9
           },
           "value": "GIT_REFERENCE_SYMBOLIC",
@@ -14863,7 +15089,7 @@
           "name": "GIT_REF_LISTALL",
           "location": {
             "file": "deprecated.h",
-            "line": 876,
+            "line": 958,
             "column": 9
           },
           "value": "GIT_REFERENCE_ALL",
@@ -14875,7 +15101,7 @@
           "name": "GIT_REF_FORMAT_NORMAL",
           "location": {
             "file": "deprecated.h",
-            "line": 879,
+            "line": 961,
             "column": 9
           },
           "value": "GIT_REFERENCE_FORMAT_NORMAL",
@@ -14887,7 +15113,7 @@
           "name": "GIT_REF_FORMAT_ALLOW_ONELEVEL",
           "location": {
             "file": "deprecated.h",
-            "line": 881,
+            "line": 963,
             "column": 9
           },
           "value": "GIT_REFERENCE_FORMAT_ALLOW_ONELEVEL",
@@ -14899,7 +15125,7 @@
           "name": "GIT_REF_FORMAT_REFSPEC_PATTERN",
           "location": {
             "file": "deprecated.h",
-            "line": 883,
+            "line": 965,
             "column": 9
           },
           "value": "GIT_REFERENCE_FORMAT_REFSPEC_PATTERN",
@@ -14911,7 +15137,7 @@
           "name": "GIT_REF_FORMAT_REFSPEC_SHORTHAND",
           "location": {
             "file": "deprecated.h",
-            "line": 885,
+            "line": 967,
             "column": 9
           },
           "value": "GIT_REFERENCE_FORMAT_REFSPEC_SHORTHAND",
@@ -14923,7 +15149,7 @@
           "name": "git_reference_is_valid_name",
           "location": {
             "file": "deprecated.h",
-            "line": 902,
+            "line": 984,
             "column": 17
           },
           "returns": {
@@ -14953,7 +15179,7 @@
           "name": "git_tag_create_frombuffer",
           "location": {
             "file": "deprecated.h",
-            "line": 904,
+            "line": 986,
             "column": 17
           },
           "returns": {
@@ -14984,7 +15210,7 @@
           "name": "GIT_REPOSITORY_INIT_NO_DOTGIT_DIR",
           "location": {
             "file": "deprecated.h",
-            "line": 921,
+            "line": 1003,
             "column": 9
           },
           "value": "0",
@@ -15003,7 +15229,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 934,
+            "line": 1016,
             "column": 23
           },
           "typedef": true,
@@ -15014,7 +15240,7 @@
           "name": "GIT_REVPARSE_SINGLE",
           "location": {
             "file": "deprecated.h",
-            "line": 937,
+            "line": 1019,
             "column": 9
           },
           "value": "GIT_REVSPEC_SINGLE",
@@ -15026,7 +15252,7 @@
           "name": "GIT_REVPARSE_RANGE",
           "location": {
             "file": "deprecated.h",
-            "line": 939,
+            "line": 1021,
             "column": 9
           },
           "value": "GIT_REVSPEC_RANGE",
@@ -15038,7 +15264,7 @@
           "name": "GIT_REVPARSE_MERGE_BASE",
           "location": {
             "file": "deprecated.h",
-            "line": 941,
+            "line": 1023,
             "column": 9
           },
           "value": "GIT_REVSPEC_MERGE_BASE",
@@ -15057,7 +15283,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 955,
+            "line": 1037,
             "column": 24
           },
           "typedef": true,
@@ -15069,7 +15295,7 @@
           "type": "git_credential_userpass_plaintext",
           "location": {
             "file": "deprecated.h",
-            "line": 956,
+            "line": 1038,
             "column": 43
           },
           "typedef": true,
@@ -15081,7 +15307,7 @@
           "type": "git_credential_username",
           "location": {
             "file": "deprecated.h",
-            "line": 957,
+            "line": 1039,
             "column": 33
           },
           "typedef": true,
@@ -15093,7 +15319,7 @@
           "type": "git_credential_default",
           "location": {
             "file": "deprecated.h",
-            "line": 958,
+            "line": 1040,
             "column": 32
           },
           "typedef": true,
@@ -15105,7 +15331,7 @@
           "type": "git_credential_ssh_key",
           "location": {
             "file": "deprecated.h",
-            "line": 959,
+            "line": 1041,
             "column": 32
           },
           "typedef": true,
@@ -15117,7 +15343,7 @@
           "type": "git_credential_ssh_interactive",
           "location": {
             "file": "deprecated.h",
-            "line": 960,
+            "line": 1042,
             "column": 40
           },
           "typedef": true,
@@ -15129,7 +15355,7 @@
           "type": "git_credential_ssh_custom",
           "location": {
             "file": "deprecated.h",
-            "line": 961,
+            "line": 1043,
             "column": 35
           },
           "typedef": true,
@@ -15141,7 +15367,7 @@
           "type": "git_credential_acquire_cb",
           "location": {
             "file": "deprecated.h",
-            "line": 963,
+            "line": 1045,
             "column": 35
           },
           "typedef": true,
@@ -15153,7 +15379,7 @@
           "type": "git_credential_sign_cb",
           "location": {
             "file": "deprecated.h",
-            "line": 964,
+            "line": 1046,
             "column": 32
           },
           "typedef": true,
@@ -15165,7 +15391,7 @@
           "type": "git_credential_sign_cb",
           "location": {
             "file": "deprecated.h",
-            "line": 965,
+            "line": 1047,
             "column": 32
           },
           "typedef": true,
@@ -15177,7 +15403,7 @@
           "type": "git_credential_ssh_interactive_cb",
           "location": {
             "file": "deprecated.h",
-            "line": 966,
+            "line": 1048,
             "column": 43
           },
           "typedef": true,
@@ -15189,7 +15415,7 @@
           "type": "git_credential_ssh_interactive_cb",
           "location": {
             "file": "deprecated.h",
-            "line": 967,
+            "line": 1049,
             "column": 43
           },
           "typedef": true,
@@ -15200,7 +15426,7 @@
           "name": "git_credtype_t",
           "location": {
             "file": "deprecated.h",
-            "line": 970,
+            "line": 1052,
             "column": 9
           },
           "value": "git_credential_t",
@@ -15212,7 +15438,7 @@
           "name": "GIT_CREDTYPE_USERPASS_PLAINTEXT",
           "location": {
             "file": "deprecated.h",
-            "line": 973,
+            "line": 1055,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_USERPASS_PLAINTEXT",
@@ -15224,7 +15450,7 @@
           "name": "GIT_CREDTYPE_SSH_KEY",
           "location": {
             "file": "deprecated.h",
-            "line": 975,
+            "line": 1057,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_SSH_KEY",
@@ -15236,7 +15462,7 @@
           "name": "GIT_CREDTYPE_SSH_CUSTOM",
           "location": {
             "file": "deprecated.h",
-            "line": 977,
+            "line": 1059,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_SSH_CUSTOM",
@@ -15248,7 +15474,7 @@
           "name": "GIT_CREDTYPE_DEFAULT",
           "location": {
             "file": "deprecated.h",
-            "line": 979,
+            "line": 1061,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_DEFAULT",
@@ -15260,7 +15486,7 @@
           "name": "GIT_CREDTYPE_SSH_INTERACTIVE",
           "location": {
             "file": "deprecated.h",
-            "line": 981,
+            "line": 1063,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_SSH_INTERACTIVE",
@@ -15272,7 +15498,7 @@
           "name": "GIT_CREDTYPE_USERNAME",
           "location": {
             "file": "deprecated.h",
-            "line": 983,
+            "line": 1065,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_USERNAME",
@@ -15284,7 +15510,7 @@
           "name": "GIT_CREDTYPE_SSH_MEMORY",
           "location": {
             "file": "deprecated.h",
-            "line": 985,
+            "line": 1067,
             "column": 9
           },
           "value": "GIT_CREDENTIAL_SSH_MEMORY",
@@ -15296,7 +15522,7 @@
           "name": "git_cred_free",
           "location": {
             "file": "deprecated.h",
-            "line": 987,
+            "line": 1069,
             "column": 18
           },
           "returns": {
@@ -15315,7 +15541,7 @@
           "name": "git_cred_has_username",
           "location": {
             "file": "deprecated.h",
-            "line": 988,
+            "line": 1070,
             "column": 17
           },
           "returns": {
@@ -15334,7 +15560,7 @@
           "name": "git_cred_get_username",
           "location": {
             "file": "deprecated.h",
-            "line": 989,
+            "line": 1071,
             "column": 26
           },
           "returns": {
@@ -15353,7 +15579,7 @@
           "name": "git_cred_userpass_plaintext_new",
           "location": {
             "file": "deprecated.h",
-            "line": 990,
+            "line": 1072,
             "column": 17
           },
           "returns": {
@@ -15380,7 +15606,7 @@
           "name": "git_cred_default_new",
           "location": {
             "file": "deprecated.h",
-            "line": 994,
+            "line": 1076,
             "column": 17
           },
           "returns": {
@@ -15399,7 +15625,7 @@
           "name": "git_cred_username_new",
           "location": {
             "file": "deprecated.h",
-            "line": 995,
+            "line": 1077,
             "column": 17
           },
           "returns": {
@@ -15422,7 +15648,7 @@
           "name": "git_cred_ssh_key_new",
           "location": {
             "file": "deprecated.h",
-            "line": 996,
+            "line": 1078,
             "column": 17
           },
           "returns": {
@@ -15457,7 +15683,7 @@
           "name": "git_cred_ssh_key_memory_new",
           "location": {
             "file": "deprecated.h",
-            "line": 1002,
+            "line": 1084,
             "column": 17
           },
           "returns": {
@@ -15492,7 +15718,7 @@
           "name": "git_cred_ssh_interactive_new",
           "location": {
             "file": "deprecated.h",
-            "line": 1008,
+            "line": 1090,
             "column": 17
           },
           "returns": {
@@ -15524,7 +15750,7 @@
           "name": "git_cred_ssh_key_from_agent",
           "location": {
             "file": "deprecated.h",
-            "line": 1013,
+            "line": 1095,
             "column": 17
           },
           "returns": {
@@ -15547,7 +15773,7 @@
           "name": "git_cred_ssh_custom_new",
           "location": {
             "file": "deprecated.h",
-            "line": 1016,
+            "line": 1098,
             "column": 17
           },
           "returns": {
@@ -15588,7 +15814,7 @@
           "type": "git_credential_userpass_payload",
           "location": {
             "file": "deprecated.h",
-            "line": 1026,
+            "line": 1108,
             "column": 41
           },
           "typedef": true,
@@ -15599,7 +15825,7 @@
           "name": "git_cred_userpass",
           "location": {
             "file": "deprecated.h",
-            "line": 1028,
+            "line": 1110,
             "column": 17
           },
           "returns": {
@@ -15641,7 +15867,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 1047,
+            "line": 1129,
             "column": 22
           },
           "typedef": true,
@@ -15652,7 +15878,7 @@
           "name": "GIT_OID_RAWSZ",
           "location": {
             "file": "deprecated.h",
-            "line": 1062,
+            "line": 1144,
             "column": 9
           },
           "value": "GIT_OID_SHA1_SIZE",
@@ -15664,7 +15890,7 @@
           "name": "GIT_OID_HEXSZ",
           "location": {
             "file": "deprecated.h",
-            "line": 1064,
+            "line": 1146,
             "column": 9
           },
           "value": "GIT_OID_SHA1_HEXSIZE",
@@ -15676,7 +15902,7 @@
           "name": "GIT_OID_HEX_ZERO",
           "location": {
             "file": "deprecated.h",
-            "line": 1066,
+            "line": 1148,
             "column": 9
           },
           "value": "GIT_OID_SHA1_HEXZERO",
@@ -15688,7 +15914,7 @@
           "name": "git_oid_iszero",
           "location": {
             "file": "deprecated.h",
-            "line": 1068,
+            "line": 1150,
             "column": 17
           },
           "returns": {
@@ -15707,7 +15933,7 @@
           "name": "git_oidarray_free",
           "location": {
             "file": "deprecated.h",
-            "line": 1092,
+            "line": 1174,
             "column": 18
           },
           "returns": {
@@ -15741,7 +15967,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 1113,
+            "line": 1195,
             "column": 30
           },
           "typedef": true,
@@ -15757,7 +15983,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 1121,
+            "line": 1203,
             "column": 33
           },
           "typedef": true,
@@ -15773,7 +15999,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 1129,
+            "line": 1211,
             "column": 39
           },
           "typedef": true,
@@ -15784,7 +16010,7 @@
           "name": "git_remote_completion_type",
           "location": {
             "file": "deprecated.h",
-            "line": 1132,
+            "line": 1214,
             "column": 9
           },
           "value": "git_remote_completion_t",
@@ -15800,7 +16026,7 @@
           ],
           "location": {
             "file": "deprecated.h",
-            "line": 1137,
+            "line": 1219,
             "column": 26
           },
           "params": [
@@ -15819,7 +16045,7 @@
           "name": "git_strarray_copy",
           "location": {
             "file": "deprecated.h",
-            "line": 1161,
+            "line": 1243,
             "column": 17
           },
           "returns": {
@@ -15851,7 +16077,7 @@
           "name": "git_strarray_free",
           "location": {
             "file": "deprecated.h",
-            "line": 1173,
+            "line": 1255,
             "column": 18
           },
           "returns": {
@@ -15880,7 +16106,7 @@
           "name": "LIBGIT2_VER_MAJOR",
           "location": {
             "file": "deprecated.h",
-            "line": 1187,
+            "line": 1269,
             "column": 9
           },
           "value": "LIBGIT2_VERSION_MAJOR",
@@ -15892,7 +16118,7 @@
           "name": "LIBGIT2_VER_MINOR",
           "location": {
             "file": "deprecated.h",
-            "line": 1188,
+            "line": 1270,
             "column": 9
           },
           "value": "LIBGIT2_VERSION_MINOR",
@@ -15904,7 +16130,7 @@
           "name": "LIBGIT2_VER_REVISION",
           "location": {
             "file": "deprecated.h",
-            "line": 1189,
+            "line": 1271,
             "column": 9
           },
           "value": "LIBGIT2_VERSION_REVISION",
@@ -15916,7 +16142,7 @@
           "name": "LIBGIT2_VER_PATCH",
           "location": {
             "file": "deprecated.h",
-            "line": 1190,
+            "line": 1272,
             "column": 9
           },
           "value": "LIBGIT2_VERSION_PATCH",
@@ -15928,7 +16154,7 @@
           "name": "LIBGIT2_VER_PRERELEASE",
           "location": {
             "file": "deprecated.h",
-            "line": 1191,
+            "line": 1273,
             "column": 9
           },
           "value": "LIBGIT2_VERSION_PRERELEASE",
@@ -15940,7 +16166,7 @@
           "name": "git_blame_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1205,
+            "line": 1287,
             "column": 17
           },
           "returns": {
@@ -15969,7 +16195,7 @@
           "name": "git_checkout_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1206,
+            "line": 1288,
             "column": 17
           },
           "returns": {
@@ -15992,7 +16218,7 @@
           "name": "git_cherrypick_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1207,
+            "line": 1289,
             "column": 17
           },
           "returns": {
@@ -16015,7 +16241,7 @@
           "name": "git_clone_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1208,
+            "line": 1290,
             "column": 17
           },
           "returns": {
@@ -16038,7 +16264,7 @@
           "name": "git_describe_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1209,
+            "line": 1291,
             "column": 17
           },
           "returns": {
@@ -16061,7 +16287,7 @@
           "name": "git_describe_init_format_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1210,
+            "line": 1292,
             "column": 17
           },
           "returns": {
@@ -16084,7 +16310,7 @@
           "name": "git_diff_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1211,
+            "line": 1293,
             "column": 17
           },
           "returns": {
@@ -16107,7 +16333,7 @@
           "name": "git_diff_find_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1212,
+            "line": 1294,
             "column": 17
           },
           "returns": {
@@ -16130,7 +16356,7 @@
           "name": "git_diff_format_email_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1213,
+            "line": 1295,
             "column": 17
           },
           "returns": {
@@ -16153,7 +16379,7 @@
           "name": "git_diff_patchid_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1214,
+            "line": 1296,
             "column": 17
           },
           "returns": {
@@ -16176,7 +16402,7 @@
           "name": "git_fetch_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1215,
+            "line": 1297,
             "column": 17
           },
           "returns": {
@@ -16199,7 +16425,7 @@
           "name": "git_indexer_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1216,
+            "line": 1298,
             "column": 17
           },
           "returns": {
@@ -16222,7 +16448,7 @@
           "name": "git_merge_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1217,
+            "line": 1299,
             "column": 17
           },
           "returns": {
@@ -16245,7 +16471,7 @@
           "name": "git_merge_file_init_input",
           "location": {
             "file": "deprecated.h",
-            "line": 1218,
+            "line": 1300,
             "column": 17
           },
           "returns": {
@@ -16268,7 +16494,7 @@
           "name": "git_merge_file_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1219,
+            "line": 1301,
             "column": 17
           },
           "returns": {
@@ -16291,7 +16517,7 @@
           "name": "git_proxy_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1220,
+            "line": 1302,
             "column": 17
           },
           "returns": {
@@ -16314,7 +16540,7 @@
           "name": "git_push_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1221,
+            "line": 1303,
             "column": 17
           },
           "returns": {
@@ -16337,7 +16563,7 @@
           "name": "git_rebase_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1222,
+            "line": 1304,
             "column": 17
           },
           "returns": {
@@ -16360,7 +16586,7 @@
           "name": "git_remote_create_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1223,
+            "line": 1305,
             "column": 17
           },
           "returns": {
@@ -16383,7 +16609,7 @@
           "name": "git_repository_init_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1224,
+            "line": 1306,
             "column": 17
           },
           "returns": {
@@ -16406,7 +16632,7 @@
           "name": "git_revert_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1225,
+            "line": 1307,
             "column": 17
           },
           "returns": {
@@ -16429,7 +16655,7 @@
           "name": "git_stash_apply_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1226,
+            "line": 1308,
             "column": 17
           },
           "returns": {
@@ -16452,7 +16678,7 @@
           "name": "git_status_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1227,
+            "line": 1309,
             "column": 17
           },
           "returns": {
@@ -16475,7 +16701,7 @@
           "name": "git_submodule_update_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1228,
+            "line": 1310,
             "column": 17
           },
           "returns": {
@@ -16498,7 +16724,7 @@
           "name": "git_worktree_add_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1229,
+            "line": 1311,
             "column": 17
           },
           "returns": {
@@ -16521,7 +16747,7 @@
           "name": "git_worktree_prune_init_options",
           "location": {
             "file": "deprecated.h",
-            "line": 1230,
+            "line": 1312,
             "column": 17
           },
           "returns": {
@@ -20345,8 +20571,7 @@
           "group": "sys/diff",
           "parameterTo": [
             "git_diff_get_perfdata",
-            "git_status_get_perfdata",
-            "git_status_list_get_perfdata"
+            "git_status_get_perfdata"
           ]
         },
         "GIT_DIFF_PERFDATA_VERSION": {
@@ -20432,37 +20657,6 @@
           ],
           "comment": [
             "Get performance data for a status object."
-          ],
-          "group": "sys/diff"
-        },
-        "git_status_list_get_perfdata": {
-          "kind": "function",
-          "name": "git_status_list_get_perfdata",
-          "location": {
-            "file": "sys/diff.h",
-            "line": 119,
-            "column": 17
-          },
-          "returns": {
-            "type": "int",
-            "comment": "0 for success, \n<\n0 for error"
-          },
-          "params": [
-            {
-              "name": "out",
-              "type": "git_diff_perfdata *",
-              "direction": "in",
-              "comment": "Structure to be filled with diff performance data"
-            },
-            {
-              "name": "status",
-              "type": "const git_status_list *",
-              "direction": "in",
-              "comment": "Status list to read performance data from"
-            }
-          ],
-          "comment": [
-            "Get performance data for diffs from a git_status_list"
           ],
           "group": "sys/diff"
         }
@@ -45858,6 +46052,9 @@
             "git_blob_create_fromstream",
             "git_blob_create_frombuffer",
             "git_diff_commit_as_email",
+            "git_status_foreach",
+            "git_status_foreach_ext",
+            "git_status_list_new",
             "git_tag_create_frombuffer",
             "git_describe_workdir",
             "git_diff_tree_to_tree",
@@ -45991,12 +46188,10 @@
             "git_stash_foreach",
             "git_stash_drop",
             "git_stash_pop",
-            "git_status_foreach",
-            "git_status_foreach_ext",
             "git_status_file",
-            "git_status_list_new",
             "git_status_should_ignore",
             "git_status_workdir",
+            "git_status_workdir_foreach",
             "git_submodule_lookup",
             "git_submodule_foreach",
             "git_submodule_add_setup",
@@ -48916,7 +49111,8 @@
           "group": "status",
           "parameterTo": [
             "git_status_foreach",
-            "git_status_foreach_ext"
+            "git_status_foreach_ext",
+            "git_status_workdir_foreach"
           ],
           "typedef": true
         },
@@ -49227,11 +49423,12 @@
           "initFunction": "git_status_options_init",
           "group": "status",
           "parameterTo": [
-            "git_status_init_options",
-            "git_status_options_init",
             "git_status_foreach_ext",
             "git_status_list_new",
-            "git_status_workdir"
+            "git_status_init_options",
+            "git_status_options_init",
+            "git_status_workdir",
+            "git_status_workdir_foreach"
           ]
         },
         "GIT_STATUS_OPTIONS_VERSION": {
@@ -49326,99 +49523,12 @@
             "git_status_byindex"
           ]
         },
-        "git_status_foreach": {
-          "kind": "function",
-          "name": "git_status_foreach",
-          "location": {
-            "file": "status.h",
-            "line": 382,
-            "column": 17
-          },
-          "returns": {
-            "type": "int",
-            "comment": "0 on success, non-zero callback return value, or error code"
-          },
-          "params": [
-            {
-              "name": "repo",
-              "type": "git_repository *",
-              "direction": "in",
-              "comment": "A repository object"
-            },
-            {
-              "name": "callback",
-              "type": "git_status_cb",
-              "direction": "in",
-              "comment": "The function to call on each file",
-              "referenceType": "int (*)(const char *, unsigned int, void *)"
-            },
-            {
-              "name": "payload",
-              "type": "void *",
-              "direction": "in",
-              "comment": "Pointer to pass through to callback function"
-            }
-          ],
-          "comment": [
-            "Gather file statuses and run a callback for each one.",
-            "The callback is passed the path of the file, the status (a combination of\n the `git_status_t` values above) and the `payload` data pointer passed\n into this function.",
-            "Calling `git_status_foreach` is like calling the extended version\n with: GIT_STATUS_OPT_INCLUDE_IGNORED, GIT_STATUS_OPT_INCLUDE_UNTRACKED,\n and GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS.  Those options are bundled\n together as `GIT_STATUS_OPT_DEFAULTS` if you want them as a baseline.",
-            "If the callback returns a non-zero value, this function will stop looping\n and return that value to caller."
-          ],
-          "group": "status"
-        },
-        "git_status_foreach_ext": {
-          "kind": "function",
-          "name": "git_status_foreach_ext",
-          "location": {
-            "file": "status.h",
-            "line": 406,
-            "column": 17
-          },
-          "returns": {
-            "type": "int",
-            "comment": "0 on success, non-zero callback return value, or error code"
-          },
-          "params": [
-            {
-              "name": "repo",
-              "type": "git_repository *",
-              "direction": "in",
-              "comment": "Repository object"
-            },
-            {
-              "name": "opts",
-              "type": "const git_status_options *",
-              "direction": "in",
-              "comment": "Status options structure"
-            },
-            {
-              "name": "callback",
-              "type": "git_status_cb",
-              "direction": "in",
-              "comment": "The function to call on each file",
-              "referenceType": "int (*)(const char *, unsigned int, void *)"
-            },
-            {
-              "name": "payload",
-              "type": "void *",
-              "direction": "in",
-              "comment": "Pointer to pass through to callback function"
-            }
-          ],
-          "comment": [
-            "Gather file status information and run callbacks as requested.",
-            "This is an extended version of the `git_status_foreach()` API that\n allows for more granular control over which paths will be processed and\n in what order.  See the `git_status_options` structure for details\n about the additional controls that this makes available.",
-            "Note that if a `pathspec` is given in the `git_status_options` to filter\n the status, then the results from rename detection (if you enable it) may\n not be accurate.  To do rename detection properly, this must be called\n with no `pathspec` so that all files can be considered."
-          ],
-          "group": "status"
-        },
         "git_status_file": {
           "kind": "function",
           "name": "git_status_file",
           "location": {
             "file": "status.h",
-            "line": 438,
+            "line": 387,
             "column": 17
           },
           "returns": {
@@ -49460,7 +49570,7 @@
           "opaque": true,
           "location": {
             "file": "status.h",
-            "line": 443,
+            "line": 392,
             "column": 27
           },
           "group": "status",
@@ -49474,153 +49584,12 @@
             "git_status_get_perfdata"
           ]
         },
-        "git_status_list": {
-          "kind": "struct",
-          "name": "git_status_list",
-          "referenceName": "struct git_status",
-          "opaque": true,
-          "location": {
-            "file": "status.h",
-            "line": 444,
-            "column": 27
-          },
-          "group": "status",
-          "returnedBy": [
-            "git_status_list_new"
-          ],
-          "parameterTo": [
-            "git_status_list_entrycount",
-            "git_status_list_byindex",
-            "git_status_list_free",
-            "git_status_list_get_perfdata"
-          ]
-        },
-        "git_status_list_new": {
-          "kind": "function",
-          "name": "git_status_list_new",
-          "location": {
-            "file": "status.h",
-            "line": 459,
-            "column": 17
-          },
-          "returns": {
-            "type": "int",
-            "comment": "0 on success or error code"
-          },
-          "params": [
-            {
-              "name": "out",
-              "type": "git_status_list **",
-              "direction": "out",
-              "comment": "Pointer to store the status results in"
-            },
-            {
-              "name": "repo",
-              "type": "git_repository *",
-              "direction": "in",
-              "comment": "Repository object"
-            },
-            {
-              "name": "opts",
-              "type": "const git_status_options *",
-              "direction": "in",
-              "comment": "Status options structure"
-            }
-          ],
-          "comment": [
-            "Gather file status information and populate the `git_status_list`.",
-            "Note that if a `pathspec` is given in the `git_status_options` to filter\n the status, then the results from rename detection (if you enable it) may\n not be accurate.  To do rename detection properly, this must be called\n with no `pathspec` so that all files can be considered."
-          ],
-          "group": "status"
-        },
-        "git_status_list_entrycount": {
-          "kind": "function",
-          "name": "git_status_list_entrycount",
-          "location": {
-            "file": "status.h",
-            "line": 473,
-            "column": 20
-          },
-          "returns": {
-            "type": "size_t",
-            "comment": "the number of status entries"
-          },
-          "params": [
-            {
-              "name": "statuslist",
-              "type": "git_status_list *",
-              "direction": "in",
-              "comment": "Existing status list object"
-            }
-          ],
-          "comment": [
-            "Gets the count of status entries in this list.",
-            "If there are no changes in status (at least according the options given\n when the status list was created), this can return 0."
-          ],
-          "group": "status"
-        },
-        "git_status_list_byindex": {
-          "kind": "function",
-          "name": "git_status_list_byindex",
-          "location": {
-            "file": "status.h",
-            "line": 485,
-            "column": 38
-          },
-          "returns": {
-            "type": "const git_status_entry *",
-            "comment": "Pointer to the entry; NULL if out of bounds"
-          },
-          "params": [
-            {
-              "name": "statuslist",
-              "type": "git_status_list *",
-              "direction": "in",
-              "comment": "Existing status list object"
-            },
-            {
-              "name": "idx",
-              "type": "size_t",
-              "direction": "in",
-              "comment": "Position of the entry"
-            }
-          ],
-          "comment": [
-            "Get a pointer to one of the entries in the status list.",
-            "The entry is not modifiable and should not be freed."
-          ],
-          "group": "status"
-        },
-        "git_status_list_free": {
-          "kind": "function",
-          "name": "git_status_list_free",
-          "location": {
-            "file": "status.h",
-            "line": 494,
-            "column": 18
-          },
-          "returns": {
-            "type": "void"
-          },
-          "params": [
-            {
-              "name": "statuslist",
-              "type": "git_status_list *",
-              "direction": "in",
-              "comment": "Existing status list object"
-            }
-          ],
-          "comment": [
-            "Free an existing status list"
-          ],
-          "group": "status"
-        },
         "git_status_should_ignore": {
           "kind": "function",
           "name": "git_status_should_ignore",
           "location": {
             "file": "status.h",
-            "line": 513,
+            "line": 410,
             "column": 17
           },
           "returns": {
@@ -49659,7 +49628,7 @@
           "name": "git_status_workdir",
           "location": {
             "file": "status.h",
-            "line": 528,
+            "line": 425,
             "column": 17
           },
           "returns": {
@@ -49697,7 +49666,7 @@
           "name": "git_status_byindex",
           "location": {
             "file": "status.h",
-            "line": 542,
+            "line": 439,
             "column": 38
           },
           "returns": {
@@ -49729,7 +49698,7 @@
           "name": "git_status_entrycount",
           "location": {
             "file": "status.h",
-            "line": 555,
+            "line": 452,
             "column": 20
           },
           "returns": {
@@ -49755,7 +49724,7 @@
           "name": "git_status_free",
           "location": {
             "file": "status.h",
-            "line": 562,
+            "line": 459,
             "column": 18
           },
           "returns": {
@@ -49771,6 +49740,51 @@
           ],
           "comment": [
             "Free an existing status object"
+          ],
+          "group": "status"
+        },
+        "git_status_workdir_foreach": {
+          "kind": "function",
+          "name": "git_status_workdir_foreach",
+          "location": {
+            "file": "status.h",
+            "line": 474,
+            "column": 17
+          },
+          "returns": {
+            "type": "int",
+            "comment": "0 on success, non-zero callback return value, or error code"
+          },
+          "params": [
+            {
+              "name": "repo",
+              "type": "git_repository *",
+              "direction": "in",
+              "comment": "Repository object"
+            },
+            {
+              "name": "opts",
+              "type": "const git_status_options *",
+              "direction": "in",
+              "comment": "Status options structure"
+            },
+            {
+              "name": "callback",
+              "type": "git_status_cb",
+              "direction": "in",
+              "comment": "The function to call on each file",
+              "referenceType": "int (*)(const char *, unsigned int, void *)"
+            },
+            {
+              "name": "payload",
+              "type": "void *",
+              "direction": "in",
+              "comment": "Pointer to pass through to callback function"
+            }
+          ],
+          "comment": [
+            "Perform a status operation and invoke a callback for each file\n that is affected.",
+            "This is a wrapper around `git_status_workdir` that invokes the given\n callback."
           ],
           "group": "status"
         }
