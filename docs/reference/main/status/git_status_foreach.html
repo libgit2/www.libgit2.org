@@ -26,6 +26,7 @@ layout: default
             <select onChange="window.location.href = this.value">
               <option value="/docs/reference/main/status/git_status_foreach.html" selected>main</option>
               <option value="/docs/reference/v2.0.0-rc.1/status/git_status_foreach.html">v2.0.0-rc.1</option>
+              <option value="/docs/reference/v1.9.8/status/git_status_foreach.html">v1.9.8</option>
               <option value="/docs/reference/v1.9.7/status/git_status_foreach.html">v1.9.7</option>
               <option value="/docs/reference/v1.9.6/status/git_status_foreach.html">v1.9.6</option>
               <option value="/docs/reference/v1.9.5/status/git_status_foreach.html">v1.9.5</option>
@@ -34,6 +35,7 @@ layout: default
               <option value="/docs/reference/v1.9.2/status/git_status_foreach.html">v1.9.2</option>
               <option value="/docs/reference/v1.9.1/status/git_status_foreach.html">v1.9.1</option>
               <option value="/docs/reference/v1.9.0/status/git_status_foreach.html">v1.9.0</option>
+              <option value="/docs/reference/v1.8.8/status/git_status_foreach.html">v1.8.8</option>
               <option value="/docs/reference/v1.8.7/status/git_status_foreach.html">v1.8.7</option>
               <option value="/docs/reference/v1.8.6/status/git_status_foreach.html">v1.8.6</option>
               <option value="/docs/reference/v1.8.5/status/git_status_foreach.html">v1.8.5</option>
@@ -154,6 +156,11 @@ layout: default
 the <a href="/docs/reference/main/status/git_status_t.html" class="apiLink enumLink"><code><span class="codeWord">git_status_t</span></code></a> values above) and the <code><span class="codeWord">payload</span></code> data pointer passed
 into this function.</p>
 
+        <p>Calling <a href="/docs/reference/main/status/git_status_foreach.html" class="apiLink functionLink"><code><span class="codeWord">git_status_foreach</span></code></a> is like calling the extended version
+with: GIT_STATUS_OPT_INCLUDE_IGNORED, GIT_STATUS_OPT_INCLUDE_UNTRACKED,
+and GIT_STATUS_OPT_RECURSE_UNTRACKED_DIRS.  Those options are bundled
+together as <a href="/docs/reference/main/deprecated/GIT_STATUS_OPT_DEFAULTS.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPT_DEFAULTS</span></code></a> if you want them as a baseline.</p>
+
         <p>If the callback returns a non-zero value, this function will stop looping
 and return that value to caller.</p>
 
@@ -161,7 +168,7 @@ and return that value to caller.</p>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L323" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L382" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_status_foreach(<span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">git_status_cb callback</span>, <span class="apiSignatureParameter functionSignatureParameter">void *payload</span>);
@@ -232,6 +239,9 @@ and return that value to caller.</p>
             <a href="/docs/reference/v2.0.0-rc.1/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v2.0.0-rc.1</a>
           </li>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.9.8/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v1.9.8</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.7/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v1.9.7</a>
           </li>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
@@ -254,6 +264,9 @@ and return that value to caller.</p>
           </li>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.0/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v1.9.0</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.8.8/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v1.8.8</a>
           </li>
           <li class="apiVersionDeltaUnchanged functionVersionDeltaUnchanged">
             <a href="/docs/reference/v1.8.7/status/git_status_foreach.html" class="apiVersionLink functionVersionLink">v1.8.7</a>

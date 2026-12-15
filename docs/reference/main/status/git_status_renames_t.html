@@ -1,0 +1,107 @@
+---
+title: git_status_renames_t (libgit2 main)
+layout: default
+---
+
+      <div class="api enum">
+        <div class="apiBreadcrumb enumBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/status/index.html">status</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader enumHeader">
+          <h2 class="apiName enumName">git_status_renames_t</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea enumHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox enumHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults enumHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect enumHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/status/git_status_renames_t.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription enumDescription">
+        <p>Controls how status should perform rename detection.</p>
+
+        </div>
+
+        <h3 class="apiMembersHeader enumMembersHeader">Values</h3>
+        <div class="apiSignatureLink enumSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L220" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiMembers enumMembers">
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_STATUS_RENAMES_DEFAULT
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              0
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>The default behavior is to obey the <code><span class="codeWord">status.renames</span></code> or <code><span class="codeWord">diff.renames</span></code> configuration value; falling back to performing HEAD to index rename detection. A configuration value of <code><span class="codeWord">copies</span></code> will also enable <a href="/docs/reference/main/status/git_status_option_t.html#GIT_STATUS_FIND_COPIES" class="apiLink enumLink"><code><span class="codeWord">GIT_STATUS_FIND_COPIES</span></code></a>.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_STATUS_RENAMES_NONE
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              1
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Perform no rename detection.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_STATUS_RENAMES_HEAD_TO_INDEX
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              128
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Detect renames only between the HEAD and the index. This is the default behavior of core git.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_STATUS_RENAMES_INDEX_TO_WORKDIR
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              256
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Detect renames between the index and the working directory. There is no analog to this behavior in core git.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_STATUS_RENAMES_ALL
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              384
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Perform rename detection between the HEAD, the index, and the working directory. There is no analog to this behavior in core git.</p> 
+            </div>
+          </div>
+        </div>
+        <h3 class="apiVersionsHeader enumVersionsHeader">Versions</h3>
+        <div class="apiVersions enumVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced enumVersionDeltaIntroduced">
+            <a href="/docs/reference/main/status/git_status_renames_t.html" class="apiVersionLink enumVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

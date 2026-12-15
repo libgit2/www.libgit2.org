@@ -1,0 +1,102 @@
+---
+title: git_index_update_t (libgit2 main)
+layout: default
+---
+
+      <div class="api enum">
+        <div class="apiBreadcrumb enumBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/index/index.html">index</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader enumHeader">
+          <h2 class="apiName enumName">git_index_update_t</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea enumHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox enumHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults enumHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect enumHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/index/git_index_update_t.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription enumDescription">
+        <p>Controls whether an operation that compares the index to the working
+directory (for example, a diff or a status) will update the stat
+information in the index when it finds a file whose stat information
+differs from the index but whose contents are unchanged.</p>
+
+        <p>Updating this cached stat information (a &quot;refresh&quot;) avoids having to
+re-read and re-hash the file's contents on a subsequent comparison.</p>
+
+        </div>
+
+        <h3 class="apiMembersHeader enumMembersHeader">Values</h3>
+        <div class="apiSignatureLink enumSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/index.h#L178" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiMembers enumMembers">
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_INDEX_UPDATE_DEFAULT
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              0
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>The default behavior is to make a best-effort attempt to update the index; if the repository was opened with <code><span class="codeWord">git_repository_open_from_env</span></code> then this can be disabled with the <code><span class="codeWord">GIT_OPTIONAL_LOCKS</span></code> environment variable.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_INDEX_UPDATE_NONE
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              1
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Never update the index; leave the index untouched.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_INDEX_UPDATE_BEST_EFFORT
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              2
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Update the index opportunistically. The index will only be updated if it is backed by a file on disk, has no unsaved changes, can be locked immediately, and has not been modified on disk since it was read. Any failure to update the index is ignored and does not cause the operation to fail.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_INDEX_UPDATE_REQUIRED
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              3
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Always update the index; a failure to update the index (for example, because it is locked by another process) will cause the operation to fail.</p> 
+            </div>
+          </div>
+        </div>
+        <h3 class="apiVersionsHeader enumVersionsHeader">Versions</h3>
+        <div class="apiVersions enumVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced enumVersionDeltaIntroduced">
+            <a href="/docs/reference/main/index/git_index_update_t.html" class="apiVersionLink enumVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

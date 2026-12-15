@@ -26,6 +26,7 @@ layout: default
             <select onChange="window.location.href = this.value">
               <option value="/docs/reference/main/status/git_status_options.html" selected>main</option>
               <option value="/docs/reference/v2.0.0-rc.1/status/git_status_options.html">v2.0.0-rc.1</option>
+              <option value="/docs/reference/v1.9.8/status/git_status_options.html">v1.9.8</option>
               <option value="/docs/reference/v1.9.7/status/git_status_options.html">v1.9.7</option>
               <option value="/docs/reference/v1.9.6/status/git_status_options.html">v1.9.6</option>
               <option value="/docs/reference/v1.9.5/status/git_status_options.html">v1.9.5</option>
@@ -34,6 +35,7 @@ layout: default
               <option value="/docs/reference/v1.9.2/status/git_status_options.html">v1.9.2</option>
               <option value="/docs/reference/v1.9.1/status/git_status_options.html">v1.9.1</option>
               <option value="/docs/reference/v1.9.0/status/git_status_options.html">v1.9.0</option>
+              <option value="/docs/reference/v1.8.8/status/git_status_options.html">v1.8.8</option>
               <option value="/docs/reference/v1.8.7/status/git_status_options.html">v1.8.7</option>
               <option value="/docs/reference/v1.8.6/status/git_status_options.html">v1.8.6</option>
               <option value="/docs/reference/v1.8.5/status/git_status_options.html">v1.8.5</option>
@@ -145,7 +147,8 @@ layout: default
 
 
         <div class="apiDescription structDescription">
-        <p>Options to control how <code><span class="codeWord">git_status_foreach_ext()</span></code> will issue callbacks.</p>
+        <p>Options to control how the status functions return data or issue
+callbacks.</p>
 
         <p>Initialize with <a href="/docs/reference/main/status/GIT_STATUS_OPTIONS_INIT.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPTIONS_INIT</span></code></a>. Alternatively, you can
 use <a href="/docs/reference/main/status/git_status_options_init.html" class="apiLink functionLink"><code><span class="codeWord">git_status_options_init</span></code></a>.</p>
@@ -154,16 +157,18 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
 
         <h3 class="apiSignatureHeader structSignatureHeader">Signature</h3>
         <div class="apiSignatureLink structSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L225" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L264" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature structSignature">
           typedef struct git_status_options {
 <span class="apiSignatureMember structSignatureMember">unsigned int version</span>
 <span class="apiSignatureMember structSignatureMember">git_status_show_t show</span>
 <span class="apiSignatureMember structSignatureMember">unsigned int flags</span>
+<span class="apiSignatureMember structSignatureMember">git_index_update_t update_index</span>
+<span class="apiSignatureMember structSignatureMember">git_status_renames_t renames</span>
+<span class="apiSignatureMember structSignatureMember">uint16_t rename_threshold</span>
 <span class="apiSignatureMember structSignatureMember">git_strarray pathspec</span>
 <span class="apiSignatureMember structSignatureMember">git_tree *baseline</span>
-<span class="apiSignatureMember structSignatureMember">uint16_t rename_threshold</span>
           };
         </div>
 
@@ -177,7 +182,7 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
               version
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The struct version; pass <a href="/docs/reference/main/status/GIT_STATUS_OPTIONS_VERSION.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPTIONS_VERSION</span></code></a>.</p> 
+              <p>The struct version; pass <code><span class="codeWord">GIT_STATUS_LIST_OPTIONS_VERSION</span></code>.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -199,29 +204,29 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
               flags
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The <code><span class="codeWord">flags</span></code> value is an OR'ed combination of the <a href="/docs/reference/main/status/git_status_opt_t.html" class="apiLink enumLink"><code><span class="codeWord">git_status_opt_t</span></code></a> values above. The default is <a href="/docs/reference/main/status/GIT_STATUS_OPT_DEFAULTS.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPT_DEFAULTS</span></code></a>, which matches git's default behavior.</p> 
+              <p>The <code><span class="codeWord">flags</span></code> value is an OR'ed combination of the <code><span class="codeWord">git_status_opt_t</span></code> values above. The default is <a href="/docs/reference/main/deprecated/GIT_STATUS_OPT_DEFAULTS.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPT_DEFAULTS</span></code></a>, which matches git's default behavior.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
             <div class="apiMemberType structMemberType">
-              <a href="/docs/reference/main/strarray/git_strarray.html" class="apiLink structLink">git_strarray</a>
+              <a href="/docs/reference/main/index/git_index_update_t.html" class="apiLink enumLink">git_index_update_t</a>
             </div>
             <div class="apiMemberName structMemberName">
-              pathspec
+              update_index
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The <code><span class="codeWord">pathspec</span></code> is an array of path patterns to match (using fnmatch-style matching), or just an array of paths to match exactly if <a href="/docs/reference/main/status/git_status_opt_t.html#GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH" class="apiLink enumLink"><code><span class="codeWord">GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH</span></code></a> is specified in the flags.</p> 
+              <p>How (and if) to update the index; see <a href="/docs/reference/main/index/git_index_update_t.html" class="apiLink enumLink"><code><span class="codeWord">git_index_update_t</span></code></a>. This is only applicable to index to working directory diffs. Defaults to <a href="/docs/reference/main/index/git_index_update_t.html#GIT_INDEX_UPDATE_DEFAULT" class="apiLink enumLink"><code><span class="codeWord">GIT_INDEX_UPDATE_DEFAULT</span></code></a>.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
             <div class="apiMemberType structMemberType">
-              <a href="/docs/reference/main/tree/git_tree.html" class="apiLink objectLink">git_tree *</a>
+              <a href="/docs/reference/main/status/git_status_renames_t.html" class="apiLink enumLink">git_status_renames_t</a>
             </div>
             <div class="apiMemberName structMemberName">
-              baseline
+              renames
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The <code><span class="codeWord">baseline</span></code> is the tree to be used for comparison to the working directory and index; defaults to HEAD.</p> 
+              <p>Whether we should detect renames. By default, we perform rename detection between the HEAD and the index, unless configured differently by the <code><span class="codeWord">status.renames</span></code> or <code><span class="codeWord">diff.renames</span></code> configuration value.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -233,6 +238,28 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
             </div>
             <div class="apiMemberDescription structMemberDescription">
               <p>Threshold above which similar files will be considered renames. This is equivalent to the -M option. Defaults to 50.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/strarray/git_strarray.html" class="apiLink structLink">git_strarray</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              pathspec
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The <code><span class="codeWord">pathspec</span></code> is an array of path patterns to match (using fnmatch-style matching), or just an array of paths to match exactly if <a href="/docs/reference/main/deprecated/GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH.html" class="apiLink macroLink"><code><span class="codeWord">GIT_STATUS_OPT_DISABLE_PATHSPEC_MATCH</span></code></a> is specified in the flags.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/tree/git_tree.html" class="apiLink objectLink">git_tree *</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              baseline
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The <code><span class="codeWord">baseline</span></code> is the tree to be used for comparison to the working directory and index; defaults to HEAD.</p> 
             </div>
           </div>
         </div>
@@ -252,16 +279,22 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
           <li>
             <a href="/docs/reference/main/status/git_status_list_new.html" className="apiLink functionLink">git_status_list_new</a>
           </li>
+          <li>
+            <a href="/docs/reference/main/status/git_status_workdir.html" className="apiLink functionLink">git_status_workdir</a>
+          </li>
           </ul>
         </div>
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/status/git_status_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
             <a href="/docs/reference/v2.0.0-rc.1/status/git_status_options.html" class="apiVersionLink structVersionLink">v2.0.0-rc.1</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.9.8/status/git_status_options.html" class="apiVersionLink structVersionLink">v1.9.8</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.7/status/git_status_options.html" class="apiVersionLink structVersionLink">v1.9.7</a>
@@ -286,6 +319,9 @@ use <a href="/docs/reference/main/status/git_status_options_init.html" class="ap
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.0/status/git_status_options.html" class="apiVersionLink structVersionLink">v1.9.0</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.8.8/status/git_status_options.html" class="apiVersionLink structVersionLink">v1.8.8</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
             <a href="/docs/reference/v1.8.7/status/git_status_options.html" class="apiVersionLink structVersionLink">v1.8.7</a>

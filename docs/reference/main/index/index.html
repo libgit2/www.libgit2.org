@@ -25,6 +25,7 @@ layout: default
             <select onChange="window.location.href = this.value">
               <option value="/docs/reference/main/index/index.html" selected>main</option>
               <option value="/docs/reference/v2.0.0-rc.1/index/index.html">v2.0.0-rc.1</option>
+              <option value="/docs/reference/v1.9.8/index/index.html">v1.9.8</option>
               <option value="/docs/reference/v1.9.7/index/index.html">v1.9.7</option>
               <option value="/docs/reference/v1.9.6/index/index.html">v1.9.6</option>
               <option value="/docs/reference/v1.9.5/index/index.html">v1.9.5</option>
@@ -33,6 +34,7 @@ layout: default
               <option value="/docs/reference/v1.9.2/index/index.html">v1.9.2</option>
               <option value="/docs/reference/v1.9.1/index/index.html">v1.9.1</option>
               <option value="/docs/reference/v1.9.0/index/index.html">v1.9.0</option>
+              <option value="/docs/reference/v1.8.8/index/index.html">v1.8.8</option>
               <option value="/docs/reference/v1.8.7/index/index.html">v1.8.7</option>
               <option value="/docs/reference/v1.8.6/index/index.html">v1.8.6</option>
               <option value="/docs/reference/v1.8.5/index/index.html">v1.8.5</option>
@@ -342,6 +344,16 @@ the &quot;treecache&quot; to speed up various on-disk operations.</p>
             </div>
             <div class="apiListItemDescription enumListItemDescription">
               <p>Flags for APIs that add files matching pathspec</p> 
+            </div>
+          </div>
+          <div class="apiListItem enumListItem">
+            <div class="apiListName enumListName">
+              <a href="/docs/reference/main/index/git_index_update_t.html">
+                git_index_update_t
+              </a>
+            </div>
+            <div class="apiListItemDescription enumListItemDescription">
+              <p>Controls whether an operation that compares the index to the working directory (for example, a diff or a status) will update the stat information in the index when it finds a file whose stat information differs from the index but whose contents are unchanged</p> 
             </div>
           </div>
           <div class="apiListItem enumListItem">

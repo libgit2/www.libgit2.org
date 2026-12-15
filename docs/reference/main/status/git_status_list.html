@@ -26,6 +26,7 @@ layout: default
             <select onChange="window.location.href = this.value">
               <option value="/docs/reference/main/status/git_status_list.html" selected>main</option>
               <option value="/docs/reference/v2.0.0-rc.1/status/git_status_list.html">v2.0.0-rc.1</option>
+              <option value="/docs/reference/v1.9.8/status/git_status_list.html">v1.9.8</option>
               <option value="/docs/reference/v1.9.7/status/git_status_list.html">v1.9.7</option>
               <option value="/docs/reference/v1.9.6/status/git_status_list.html">v1.9.6</option>
               <option value="/docs/reference/v1.9.5/status/git_status_list.html">v1.9.5</option>
@@ -34,6 +35,7 @@ layout: default
               <option value="/docs/reference/v1.9.2/status/git_status_list.html">v1.9.2</option>
               <option value="/docs/reference/v1.9.1/status/git_status_list.html">v1.9.1</option>
               <option value="/docs/reference/v1.9.0/status/git_status_list.html">v1.9.0</option>
+              <option value="/docs/reference/v1.8.8/status/git_status_list.html">v1.8.8</option>
               <option value="/docs/reference/v1.8.7/status/git_status_list.html">v1.8.7</option>
               <option value="/docs/reference/v1.8.6/status/git_status_list.html">v1.8.6</option>
               <option value="/docs/reference/v1.8.5/status/git_status_list.html">v1.8.5</option>
@@ -142,17 +144,12 @@ layout: default
         </div>
 
 
-        <div class="apiDescription objectDescription">
-        <p>Representation of a status collection</p>
-
-        </div>
-
         <h3 class="apiSignatureHeader objectSignatureHeader">Signature</h3>
         <div class="apiSignatureLink objectSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/types.h#L215" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/status.h#L444" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature objectSignature">
-          typedef struct git_status_list git_status_list
+          typedef struct git_status git_status_list
         </div>
 
         <h3 class="apiReturnedByHeader objectReturnedByHeader">Returned By</h3>
@@ -171,7 +168,7 @@ layout: default
             <a href="/docs/reference/main/status/git_status_list_entrycount.html" className="apiLink functionLink">git_status_list_entrycount</a>
           </li>
           <li>
-            <a href="/docs/reference/main/status/git_status_byindex.html" className="apiLink functionLink">git_status_byindex</a>
+            <a href="/docs/reference/main/status/git_status_list_byindex.html" className="apiLink functionLink">git_status_list_byindex</a>
           </li>
           <li>
             <a href="/docs/reference/main/status/git_status_list_free.html" className="apiLink functionLink">git_status_list_free</a>
@@ -189,6 +186,9 @@ layout: default
           </li>
           <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
             <a href="/docs/reference/v2.0.0-rc.1/status/git_status_list.html" class="apiVersionLink structVersionLink">v2.0.0-rc.1</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.9.8/status/git_status_list.html" class="apiVersionLink structVersionLink">v1.9.8</a>
           </li>
           <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.7/status/git_status_list.html" class="apiVersionLink structVersionLink">v1.9.7</a>
@@ -213,6 +213,9 @@ layout: default
           </li>
           <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
             <a href="/docs/reference/v1.9.0/status/git_status_list.html" class="apiVersionLink structVersionLink">v1.9.0</a>
+          </li>
+          <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
+            <a href="/docs/reference/v1.8.8/status/git_status_list.html" class="apiVersionLink structVersionLink">v1.8.8</a>
           </li>
           <li class="apiVersionDeltaUnchanged objectVersionDeltaUnchanged">
             <a href="/docs/reference/v1.8.7/status/git_status_list.html" class="apiVersionLink structVersionLink">v1.8.7</a>
