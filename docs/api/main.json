@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "252c16ee7a9042838435f2229d167ae9faa2163b"
+    "commit": "d2f3d8ff9393aad3548742fa23ac33f6939888e1"
   },
   "groups": {
     "sys/alloc": {
@@ -14836,8 +14836,8 @@
             "line": 833,
             "column": 9
           },
-          "value": "GIT_OBJECT_OFS_DELTA",
-          "comment": "@deprecate use `GIT_OBJECT_OFS_DELTA`",
+          "value": "6",
+          "comment": "@deprecate this value is not public",
           "group": "deprecated"
         },
         "GIT_OBJ_REF_DELTA": {
@@ -14848,8 +14848,8 @@
             "line": 835,
             "column": 9
           },
-          "value": "GIT_OBJECT_REF_DELTA",
-          "comment": "@deprecate use `GIT_OBJECT_REF_DELTA`",
+          "value": "7",
+          "comment": "@deprecate this value is not public",
           "group": "deprecated"
         },
         "git_object__size": {
