@@ -312,6 +312,9 @@ certificates, one per file.</li>
 <p>Calling <a href="/docs/reference/main/common/git_libgit2_opt_t.html#GIT_OPT_ADD_SSL_X509_CERT" class="apiLink enumLink"><code><span class="codeWord">GIT_OPT_ADD_SSL_X509_CERT</span></code></a> may override the
 data in <code><span class="codeWord">path</span></code>.</p>
 <p>Either parameter may be <code><span class="codeWord">NULL</span></code>, but not both.</p>
+<p>When libgit2 is built to verify certificates with the
+Apple system trust store, setting these locations
+stops it from consulting that store.</p>
 </blockquote>
 
         <ul>
@@ -582,7 +585,7 @@ file when downloading a pack file from a remote.</p>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/common.h#L590" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/common.h#L594" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_libgit2_opts(<span class="apiSignatureParameter functionSignatureParameter">int option</span>);

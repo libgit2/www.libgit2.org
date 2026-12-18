@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "fb1d2ebf772b763b86e1bba04774329ed998fe2b"
+    "commit": "b8daf342ed4303f3d6d91255ffc2cde9bfe0f786"
   },
   "groups": {
     "sys/alloc": {
@@ -8765,7 +8765,7 @@
           "name": "git_libgit2_opts",
           "location": {
             "file": "common.h",
-            "line": 590,
+            "line": 594,
             "column": 17
           },
           "returns": {
@@ -8812,7 +8812,7 @@
             "* opts(GIT_OPT_SET_TEMPLATE_PATH, const char *path)",
             "> Set the default template path.\n\t\t>\n\t\t> - `path` directory of template.",
             "* opts(GIT_OPT_SET_SSL_CERT_LOCATIONS, const char *file, const char *path)",
-            "> Set the SSL certificate-authority locations.\n\t\t>\n\t\t> - `file` is the location of a file containing several\n\t\t>   certificates concatenated together.\n\t\t> - `path` is the location of a directory holding several\n\t\t>   certificates, one per file.\n\t\t>\n\t\t> Calling `GIT_OPT_ADD_SSL_X509_CERT` may override the\n\t\t> data in `path`.\n\t\t>\n \t\t> Either parameter may be `NULL`, but not both.",
+            "> Set the SSL certificate-authority locations.\n\t\t>\n\t\t> - `file` is the location of a file containing several\n\t\t>   certificates concatenated together.\n\t\t> - `path` is the location of a directory holding several\n\t\t>   certificates, one per file.\n\t\t>\n\t\t> Calling `GIT_OPT_ADD_SSL_X509_CERT` may override the\n\t\t> data in `path`.\n\t\t>\n \t\t> Either parameter may be `NULL`, but not both.\n\t\t>\n\t\t> When libgit2 is built to verify certificates with the\n\t\t> Apple system trust store, setting these locations\n\t\t> stops it from consulting that store.",
             "* opts(GIT_OPT_ADD_SSL_X509_CERT, const X509 *cert)",
             "> Add a raw X509 certificate into the SSL certs store.\n\t\t> This certificate is only used by libgit2 invocations\n\t\t> during the application lifetime and is not persisted\n\t\t> to disk. This certificate cannot be removed from the\n\t\t> application once is has been added.\n\t\t>\n\t\t> - `cert` is the raw X509 cert will be added to cert store.",
             "* opts(GIT_OPT_SET_USER_AGENT, const char *user_agent)",
@@ -8890,7 +8890,7 @@
           ],
           "location": {
             "file": "common.h",
-            "line": 597,
+            "line": 601,
             "column": 9
           },
           "group": "common",
@@ -8903,7 +8903,7 @@
           "name": "git_libgit2_buildinfo",
           "location": {
             "file": "common.h",
-            "line": 612,
+            "line": 616,
             "column": 26
           },
           "returns": {
