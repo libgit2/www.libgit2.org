@@ -148,14 +148,22 @@ layout: default
         <div class="apiDescription callbackDescription">
         <p>Checkout progress notification function.</p>
 
+        <p>While generating the diff and planning the checkout, both step counts
+are zero. These callbacks also occur during a dry run. A path reported
+during planning need not be updated.</p>
+
+        <p>Before applying updates, checkout reports the total with a NULL path
+and zero completed steps, then reports each completed step. Canceling
+checkout does not roll back updates already made.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader callbackSignatureHeader">Signature</h3>
         <div class="apiSignatureLink callbackSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/checkout.h#L291" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/checkout.h#L301" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature callbackSignature">
-          typedef void git_checkout_progress_cb(<span class="apiSignatureParameter callbackSignatureParameter">const char *path</span>, <span class="apiSignatureParameter callbackSignatureParameter">size_t completed_steps</span>, <span class="apiSignatureParameter callbackSignatureParameter">size_t total_steps</span>, <span class="apiSignatureParameter callbackSignatureParameter">void *payload</span>);
+          typedef int git_checkout_progress_cb(<span class="apiSignatureParameter callbackSignatureParameter">const char *path</span>, <span class="apiSignatureParameter callbackSignatureParameter">size_t completed_steps</span>, <span class="apiSignatureParameter callbackSignatureParameter">size_t total_steps</span>, <span class="apiSignatureParameter callbackSignatureParameter">void *payload</span>);
         </div>
 
         <h3 class="apiParametersHeader callbackParametersHeader">Parameters</h3>
@@ -171,7 +179,7 @@ layout: default
               path
             </div>
             <div class="apiParameterDescription callbackParameterDescription">
-              <p>the path to the file being checked out</p> 
+              <p>the path being examined or updated, or NULL</p> 
             </div>
           </div>
           <div class="apiParameter callbackParameter apiParameterIn callbackParameterIn">
@@ -199,7 +207,7 @@ layout: default
               total_steps
             </div>
             <div class="apiParameterDescription callbackParameterDescription">
-              <p>number of total steps in the checkout process</p> 
+              <p>total number of steps, or zero if not yet known</p> 
             </div>
           </div>
           <div class="apiParameter callbackParameter apiParameterIn callbackParameterIn">
@@ -215,6 +223,16 @@ layout: default
             <div class="apiParameterDescription callbackParameterDescription">
               <p>the user-supplied callback payload</p> 
             </div>
+          </div>
+        </div>
+
+        <h3 class="apiReturnHeader callbackReturnHeader">Returns</h3>
+        <div class="apiReturn callbackReturn">
+          <div class="apiReturnType callbackReturnType">
+            int
+          </div>
+          <div class="apiReturnDescription callbackReturnDescription">
+            <p>0 to continue, or a non-zero value to stop checkout and return that value to the caller</p> 
           </div>
         </div>
         <h3 class="apiVersionsHeader callbackVersionsHeader">Versions</h3>

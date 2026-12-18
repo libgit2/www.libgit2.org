@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "3c15b2dafb22294db9a366383582376c0353c244"
+    "commit": "04b75e160507f328dfac2cb7ab5e2670f79c62b0"
   },
   "groups": {
     "sys/alloc": {
@@ -4572,20 +4572,22 @@
         "git_checkout_progress_cb": {
           "kind": "callback",
           "name": "git_checkout_progress_cb",
-          "type": "void (*)(const char *, size_t, size_t, void *)",
+          "type": "int (*)(const char *, size_t, size_t, void *)",
           "comment": [
-            "Checkout progress notification function."
+            "Checkout progress notification function.",
+            "While generating the diff and planning the checkout, both step counts\n are zero. These callbacks also occur during a dry run. A path reported\n during planning need not be updated.",
+            "Before applying updates, checkout reports the total with a NULL path\n and zero completed steps, then reports each completed step. Canceling\n checkout does not roll back updates already made."
           ],
           "location": {
             "file": "checkout.h",
-            "line": 291,
-            "column": 27
+            "line": 301,
+            "column": 26
           },
           "params": [
             {
               "name": "path",
               "direction": "in",
-              "comment": "the path to the file being checked out",
+              "comment": "the path being examined or updated, or NULL",
               "type": "const char *"
             },
             {
@@ -4597,7 +4599,7 @@
             {
               "name": "total_steps",
               "direction": "in",
-              "comment": "number of total steps in the checkout process",
+              "comment": "total number of steps, or zero if not yet known",
               "type": "size_t"
             },
             {
@@ -4608,7 +4610,8 @@
             }
           ],
           "returns": {
-            "type": "void"
+            "comment": "0 to continue, or a non-zero value to stop checkout and\n         return that value to the caller",
+            "type": "int"
           },
           "group": "checkout",
           "typedef": true
@@ -4622,7 +4625,7 @@
           ],
           "location": {
             "file": "checkout.h",
-            "line": 303,
+            "line": 313,
             "column": 27
           },
           "params": [
@@ -4731,7 +4734,7 @@
               "comment": [
                 "Optional callback to notify the consumer of checkout progress."
               ],
-              "referenceType": "void (*)(const char *, size_t, size_t, void *)"
+              "referenceType": "int (*)(const char *, size_t, size_t, void *)"
             },
             {
               "name": "progress_payload",
@@ -4811,7 +4814,7 @@
           ],
           "location": {
             "file": "checkout.h",
-            "line": 317,
+            "line": 327,
             "column": 16
           },
           "subkind": "options",
@@ -4835,7 +4838,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_VERSION",
           "location": {
             "file": "checkout.h",
-            "line": 395,
+            "line": 405,
             "column": 9
           },
           "value": "1",
@@ -4847,7 +4850,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_INIT",
           "location": {
             "file": "checkout.h",
-            "line": 398,
+            "line": 408,
             "column": 9
           },
           "value": "{ GIT_CHECKOUT_OPTIONS_VERSION }",
@@ -4859,7 +4862,7 @@
           "name": "git_checkout_options_init",
           "location": {
             "file": "checkout.h",
-            "line": 410,
+            "line": 420,
             "column": 17
           },
           "returns": {
@@ -4891,12 +4894,12 @@
           "name": "git_checkout_head",
           "location": {
             "file": "checkout.h",
-            "line": 431,
+            "line": 441,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "0 on success, GIT_EUNBORNBRANCH if HEAD points to a non\n         existing branch, non-zero value returned by `notify_cb`, or\n         other error code \n<\n 0 (use git_error_last for error details)"
+            "comment": "0 on success, GIT_EUNBORNBRANCH if HEAD points to a non\n         existing branch, non-zero value from `notify_cb` or `progress_cb`, or\n         other error code \n<\n 0 (use git_error_last for error details)"
           },
           "params": [
             {
@@ -4923,12 +4926,12 @@
           "name": "git_checkout_index",
           "location": {
             "file": "checkout.h",
-            "line": 444,
+            "line": 454,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "0 on success, non-zero return value from `notify_cb`, or error\n         code \n<\n 0 (use git_error_last for error details)"
+            "comment": "0 on success, non-zero value from `notify_cb` or `progress_cb`,\n         or error code \n<\n 0 (use git_error_last for error details)"
           },
           "params": [
             {
@@ -4960,12 +4963,12 @@
           "name": "git_checkout_tree",
           "location": {
             "file": "checkout.h",
-            "line": 460,
+            "line": 470,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "0 on success, non-zero return value from `notify_cb`, or error\n         code \n<\n 0 (use git_error_last for error details)"
+            "comment": "0 on success, non-zero value from `notify_cb` or `progress_cb`,\n         or error code \n<\n 0 (use git_error_last for error details)"
           },
           "params": [
             {
