@@ -1,0 +1,55 @@
+---
+title: GIT_DIFF_UPDATE_INDEX (libgit2 v2.0.0)
+layout: default
+---
+
+      <div class="api macro">
+        <div class="apiBreadcrumb macroBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/v2.0.0/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/v2.0.0/deprecated/index.html">deprecated</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader macroHeader">
+          <h2 class="apiName macroName">GIT_DIFF_UPDATE_INDEX</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea macroHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox macroHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'v2.0.0' })" onFocusIn="handleSearchSuggest({ version: 'v2.0.0' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'v2.0.0' }); }"/>
+             <div class="headerSearchResults macroHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect macroHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/deprecated/GIT_DIFF_UPDATE_INDEX.html">main</option>
+              <option value="/docs/reference/v2.0.0/deprecated/GIT_DIFF_UPDATE_INDEX.html" selected>v2.0.0</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription macroDescription">
+        <p>When diff finds a file in the working directory with stat information different from the index, but the OID ends up being the same, write the correct stat information into the index. This is equivalent to setting the <code><span class="codeWord">update_index</span></code> member of <a href="/docs/reference/v2.0.0/diff/git_diff_options.html" class="apiLink structLink"><code><span class="codeWord">git_diff_options</span></code></a> to <a href="/docs/reference/v2.0.0/index/git_index_update_t.html#GIT_INDEX_UPDATE_REQUIRED" class="apiLink enumLink"><code><span class="codeWord">GIT_INDEX_UPDATE_REQUIRED</span></code></a>; it is an error to set both this flag and <code><span class="codeWord">update_index</span></code>. @deprecated Use the <code><span class="codeWord">update_index</span></code> member of <a href="/docs/reference/v2.0.0/diff/git_diff_options.html" class="apiLink structLink"><code><span class="codeWord">git_diff_options</span></code></a></p>
+
+        </div>
+        <h3 class="apiSignatureHeader macroSignatureHeader">Signature</h3>
+        <div class="apiSignatureLink macroSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/v2.0.0/include/git2/deprecated.h#L353" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiSignature macroSignature">
+          #define GIT_DIFF_UPDATE_INDEX (1u &lt;&lt; 15)        </div>
+        <h3 class="apiVersionsHeader macroVersionsHeader">Versions</h3>
+        <div class="apiVersions macroVersions">
+          <ul>
+          <li class="apiVersionDeltaUnchanged macroVersionDeltaUnchanged">
+            <a href="/docs/reference/main/deprecated/GIT_DIFF_UPDATE_INDEX.html" class="apiVersionLink macroVersionLink">main</a>
+          </li>
+          <li class="apiVersionDeltaIntroduced macroVersionDeltaIntroduced">
+            <a href="/docs/reference/v2.0.0/deprecated/GIT_DIFF_UPDATE_INDEX.html" class="apiVersionLink macroVersionLink">v2.0.0</a>
+          </li>
+          </ul>
+        </div>
+      </div>
