@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "e0ac7b948ac88fe5938a8179f08d059fab1a11f1"
+    "commit": "e4be1a458781a48c25fac46aa13950c2edd971a4"
   },
   "groups": {
     "sys/alloc": {
@@ -55906,7 +55906,7 @@
             "line": 24,
             "column": 9
           },
-          "value": "\"2.0.0-rc.1\"",
+          "value": "\"2.0.0\"",
           "comment": "The version string for libgit2.  This string follows semantic versioning (v2) guidelines.",
           "group": "version"
         },
@@ -55966,7 +55966,7 @@
             "line": 44,
             "column": 9
           },
-          "value": "\"rc.1\"",
+          "value": "NULL",
           "comment": "The prerelease string for this version of libgit2.  For development (nightly) builds, this will be \"alpha\".  For prereleases, this will be a prerelease name like \"beta\" or \"rc1\".  For final releases, this will be `NULL`.",
           "group": "version"
         },
