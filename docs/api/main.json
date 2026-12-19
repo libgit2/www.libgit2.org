@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "37256d703e188a6b78e2ba2fe364e14a7a669a66"
+    "commit": "09cb4186b632f7567794deb14087e751ef3b9ab4"
   },
   "groups": {
     "sys/alloc": {
@@ -4791,6 +4791,27 @@
               "referenceType": "void (*)(const git_checkout_perfdata *, void *)"
             },
             {
+              "name": "notify_payload",
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
+              "name": "progress_payload",
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
+              "name": "perfdata_payload",
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
               "name": "payload",
               "type": "void *",
               "comment": [
@@ -4824,7 +4845,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_VERSION",
           "location": {
             "file": "checkout.h",
-            "line": 399,
+            "line": 414,
             "column": 9
           },
           "value": "1",
@@ -4836,7 +4857,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_INIT",
           "location": {
             "file": "checkout.h",
-            "line": 402,
+            "line": 417,
             "column": 9
           },
           "value": "{ GIT_CHECKOUT_OPTIONS_VERSION }",
@@ -4848,7 +4869,7 @@
           "name": "git_checkout_options_init",
           "location": {
             "file": "checkout.h",
-            "line": 414,
+            "line": 429,
             "column": 17
           },
           "returns": {
@@ -4880,7 +4901,7 @@
           "name": "git_checkout_head",
           "location": {
             "file": "checkout.h",
-            "line": 435,
+            "line": 450,
             "column": 17
           },
           "returns": {
@@ -4912,7 +4933,7 @@
           "name": "git_checkout_index",
           "location": {
             "file": "checkout.h",
-            "line": 448,
+            "line": 463,
             "column": 17
           },
           "returns": {
@@ -4949,7 +4970,7 @@
           "name": "git_checkout_tree",
           "location": {
             "file": "checkout.h",
-            "line": 464,
+            "line": 479,
             "column": 17
           },
           "returns": {

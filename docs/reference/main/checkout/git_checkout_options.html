@@ -173,6 +173,9 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
 <span class="apiSignatureMember structSignatureMember">const char *our_label</span>
 <span class="apiSignatureMember structSignatureMember">const char *their_label</span>
 <span class="apiSignatureMember structSignatureMember">git_checkout_perfdata_cb perfdata_cb</span>
+<span class="apiSignatureMember structSignatureMember">void *notify_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *progress_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *perfdata_payload</span>
 <span class="apiSignatureMember structSignatureMember">void *payload</span>
           };
         </div>
@@ -364,6 +367,39 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
             </div>
             <div class="apiMemberDescription structMemberDescription">
               <p>Optional callback to notify the consumer of performance data.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              notify_payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              progress_payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              perfdata_payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              
             </div>
           </div>
           <div class="apiMember structMember">
