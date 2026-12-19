@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "bab0923aeebcb14a37028f22ca435bb9c0e125bd"
+    "commit": "ba37d03c9aedbd61054a6011d48978939c02c639"
   },
   "groups": {
     "sys/alloc": {
@@ -4722,26 +4722,12 @@
               "referenceType": "int (*)(git_checkout_notify_t, const char *, const git_diff_file *, const git_diff_file *, const git_diff_file *, void *)"
             },
             {
-              "name": "notify_payload",
-              "type": "void *",
-              "comment": [
-                "Payload passed to notify_cb"
-              ]
-            },
-            {
               "name": "progress_cb",
               "type": "git_checkout_progress_cb",
               "comment": [
                 "Optional callback to notify the consumer of checkout progress."
               ],
               "referenceType": "int (*)(const char *, size_t, size_t, void *)"
-            },
-            {
-              "name": "progress_payload",
-              "type": "void *",
-              "comment": [
-                "Payload passed to progress_cb"
-              ]
             },
             {
               "name": "paths",
@@ -4805,10 +4791,10 @@
               "referenceType": "void (*)(const git_checkout_perfdata *, void *)"
             },
             {
-              "name": "perfdata_payload",
+              "name": "payload",
               "type": "void *",
               "comment": [
-                "Payload passed to perfdata_cb"
+                "Payload passed to all callback functions."
               ]
             }
           ],
@@ -4838,7 +4824,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_VERSION",
           "location": {
             "file": "checkout.h",
-            "line": 405,
+            "line": 399,
             "column": 9
           },
           "value": "1",
@@ -4850,7 +4836,7 @@
           "name": "GIT_CHECKOUT_OPTIONS_INIT",
           "location": {
             "file": "checkout.h",
-            "line": 408,
+            "line": 402,
             "column": 9
           },
           "value": "{ GIT_CHECKOUT_OPTIONS_VERSION }",
@@ -4862,7 +4848,7 @@
           "name": "git_checkout_options_init",
           "location": {
             "file": "checkout.h",
-            "line": 420,
+            "line": 414,
             "column": 17
           },
           "returns": {
@@ -4894,7 +4880,7 @@
           "name": "git_checkout_head",
           "location": {
             "file": "checkout.h",
-            "line": 441,
+            "line": 435,
             "column": 17
           },
           "returns": {
@@ -4926,7 +4912,7 @@
           "name": "git_checkout_index",
           "location": {
             "file": "checkout.h",
-            "line": 454,
+            "line": 448,
             "column": 17
           },
           "returns": {
@@ -4963,7 +4949,7 @@
           "name": "git_checkout_tree",
           "location": {
             "file": "checkout.h",
-            "line": 470,
+            "line": 464,
             "column": 17
           },
           "returns": {
@@ -5411,13 +5397,6 @@
               "referenceType": "int (*)(git_repository **, const char *, int, void *)"
             },
             {
-              "name": "repository_cb_payload",
-              "type": "void *",
-              "comment": [
-                "An opaque payload to pass to the git_repository creation callback.\n This parameter is ignored unless repository_cb is non-NULL."
-              ]
-            },
-            {
               "name": "remote_cb",
               "type": "git_remote_create_cb",
               "comment": [
@@ -5426,10 +5405,24 @@
               "referenceType": "int (*)(git_remote **, git_repository *, const char *, const char *, void *)"
             },
             {
+              "name": "repository_cb_payload",
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
               "name": "remote_cb_payload",
               "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
+              "name": "payload",
+              "type": "void *",
               "comment": [
-                "An opaque payload to pass to the git_remote creation callback.\n This parameter is ignored unless remote_cb is non-NULL."
+                "A payload passed to `repository_cb` and `remote_cb`."
               ]
             }
           ],
@@ -5454,7 +5447,7 @@
           "name": "GIT_CLONE_OPTIONS_VERSION",
           "location": {
             "file": "clone.h",
-            "line": 174,
+            "line": 176,
             "column": 9
           },
           "value": "1",
@@ -5466,7 +5459,7 @@
           "name": "GIT_CLONE_OPTIONS_INIT",
           "location": {
             "file": "clone.h",
-            "line": 180,
+            "line": 182,
             "column": 9
           },
           "value": " { GIT_CLONE_OPTIONS_VERSION, GIT_CHECKOUT_OPTIONS_INIT, GIT_FETCH_OPTIONS_INIT }",
@@ -5478,7 +5471,7 @@
           "name": "git_clone_options_init",
           "location": {
             "file": "clone.h",
-            "line": 192,
+            "line": 194,
             "column": 17
           },
           "returns": {
@@ -5510,7 +5503,7 @@
           "name": "git_clone",
           "location": {
             "file": "clone.h",
-            "line": 216,
+            "line": 218,
             "column": 17
           },
           "returns": {
@@ -26440,22 +26433,29 @@
               "name": "progress_cb",
               "type": "git_indexer_progress_cb",
               "comment": [
-                "progress_cb function to call with progress information"
+                "function to call with progress information"
               ],
               "referenceType": "int (*)(const git_indexer_progress *, void *)"
-            },
-            {
-              "name": "progress_cb_payload",
-              "type": "void *",
-              "comment": [
-                "progress_cb_payload payload for the progress callback"
-              ]
             },
             {
               "name": "verify",
               "type": "unsigned char",
               "comment": [
                 "Do connectivity checks for the received pack"
+              ]
+            },
+            {
+              "name": "progress_cb_payload",
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
+              "name": "payload",
+              "type": "void *",
+              "comment": [
+                "payload for the progress callback"
               ]
             }
           ],
@@ -26480,7 +26480,7 @@
           "name": "GIT_INDEXER_OPTIONS_VERSION",
           "location": {
             "file": "indexer.h",
-            "line": 105,
+            "line": 112,
             "column": 9
           },
           "value": "1",
@@ -26492,7 +26492,7 @@
           "name": "GIT_INDEXER_OPTIONS_INIT",
           "location": {
             "file": "indexer.h",
-            "line": 108,
+            "line": 115,
             "column": 9
           },
           "value": "{ GIT_INDEXER_OPTIONS_VERSION }",
@@ -26504,7 +26504,7 @@
           "name": "git_indexer_options_init",
           "location": {
             "file": "indexer.h",
-            "line": 118,
+            "line": 125,
             "column": 17
           },
           "returns": {
@@ -26535,7 +26535,7 @@
           "name": "git_indexer_new",
           "location": {
             "file": "indexer.h",
-            "line": 130,
+            "line": 137,
             "column": 17
           },
           "returns": {
@@ -26572,7 +26572,7 @@
           "name": "git_indexer_append",
           "location": {
             "file": "indexer.h",
-            "line": 144,
+            "line": 151,
             "column": 17
           },
           "returns": {
@@ -26615,7 +26615,7 @@
           "name": "git_indexer_commit",
           "location": {
             "file": "indexer.h",
-            "line": 155,
+            "line": 162,
             "column": 17
           },
           "returns": {
@@ -26647,7 +26647,7 @@
           "name": "git_indexer_hash",
           "location": {
             "file": "indexer.h",
-            "line": 168,
+            "line": 175,
             "column": 29
           },
           "returns": {
@@ -26676,7 +26676,7 @@
           "name": "git_indexer_name",
           "location": {
             "file": "indexer.h",
-            "line": 180,
+            "line": 187,
             "column": 26
           },
           "returns": {
@@ -26702,7 +26702,7 @@
           "name": "git_indexer_free",
           "location": {
             "file": "indexer.h",
-            "line": 187,
+            "line": 194,
             "column": 18
           },
           "returns": {
@@ -32219,7 +32219,7 @@
               "referenceType": "int (*)(const git_indexer_progress *, void *)"
             },
             {
-              "name": "progress_payload",
+              "name": "payload",
               "type": "void *",
               "direction": "in",
               "comment": "payload for the progress callback"
@@ -34991,7 +34991,7 @@
               "referenceType": "int (*)(const git_indexer_progress *, void *)"
             },
             {
-              "name": "progress_cb_payload",
+              "name": "payload",
               "type": "void *",
               "direction": "in",
               "comment": "payload for the progress callback (optional)"
@@ -35265,7 +35265,7 @@
               "referenceType": "int (*)(int, uint32_t, uint32_t, void *)"
             },
             {
-              "name": "progress_cb_payload",
+              "name": "payload",
               "type": "void *",
               "direction": "in",
               "comment": "Payload for progress callback."
@@ -48716,7 +48716,17 @@
             },
             {
               "name": "progress_payload",
-              "type": "void *"
+              "type": "void *",
+              "deprecations": [
+                "use `payload`"
+              ]
+            },
+            {
+              "name": "payload",
+              "type": "void *",
+              "comment": [
+                "Optional payload to pass to callback."
+              ]
             }
           ],
           "location": {
@@ -48741,7 +48751,7 @@
           "name": "GIT_STASH_APPLY_OPTIONS_VERSION",
           "location": {
             "file": "stash.h",
-            "line": 213,
+            "line": 222,
             "column": 9
           },
           "value": "1",
@@ -48753,7 +48763,7 @@
           "name": "GIT_STASH_APPLY_OPTIONS_INIT",
           "location": {
             "file": "stash.h",
-            "line": 219,
+            "line": 228,
             "column": 9
           },
           "value": "{ GIT_STASH_APPLY_OPTIONS_VERSION, GIT_STASH_APPLY_DEFAULT, GIT_CHECKOUT_OPTIONS_INIT }",
@@ -48765,7 +48775,7 @@
           "name": "git_stash_apply_options_init",
           "location": {
             "file": "stash.h",
-            "line": 231,
+            "line": 240,
             "column": 17
           },
           "returns": {
@@ -48797,7 +48807,7 @@
           "name": "git_stash_apply",
           "location": {
             "file": "stash.h",
-            "line": 258,
+            "line": 267,
             "column": 17
           },
           "returns": {
@@ -48840,7 +48850,7 @@
           ],
           "location": {
             "file": "stash.h",
-            "line": 274,
+            "line": 283,
             "column": 26
           },
           "params": [
@@ -48884,7 +48894,7 @@
           "name": "git_stash_foreach",
           "location": {
             "file": "stash.h",
-            "line": 294,
+            "line": 303,
             "column": 17
           },
           "returns": {
@@ -48923,7 +48933,7 @@
           "name": "git_stash_drop",
           "location": {
             "file": "stash.h",
-            "line": 310,
+            "line": 319,
             "column": 17
           },
           "returns": {
@@ -48954,7 +48964,7 @@
           "name": "git_stash_pop",
           "location": {
             "file": "stash.h",
-            "line": 326,
+            "line": 335,
             "column": 17
           },
           "returns": {

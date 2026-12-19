@@ -155,7 +155,7 @@ layout: default
           <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/pack.h#L166" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
-          int git_packbuilder_write(<span class="apiSignatureParameter functionSignatureParameter">git_packbuilder *pb</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *path</span>, <span class="apiSignatureParameter functionSignatureParameter">unsigned int mode</span>, <span class="apiSignatureParameter functionSignatureParameter">git_indexer_progress_cb progress_cb</span>, <span class="apiSignatureParameter functionSignatureParameter">void *progress_cb_payload</span>);
+          int git_packbuilder_write(<span class="apiSignatureParameter functionSignatureParameter">git_packbuilder *pb</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *path</span>, <span class="apiSignatureParameter functionSignatureParameter">unsigned int mode</span>, <span class="apiSignatureParameter functionSignatureParameter">git_indexer_progress_cb progress_cb</span>, <span class="apiSignatureParameter functionSignatureParameter">void *payload</span>);
         </div>
 
         <h3 class="apiParametersHeader functionParametersHeader">Parameters</h3>
@@ -224,7 +224,7 @@ layout: default
               In
             </div>
             <div class="apiParameterName functionParameterName">
-              progress_cb_payload
+              payload
             </div>
             <div class="apiParameterDescription functionParameterDescription">
               <p>payload for the progress callback (optional)</p> 

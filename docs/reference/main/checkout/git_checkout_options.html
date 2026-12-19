@@ -164,9 +164,7 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
 <span class="apiSignatureMember structSignatureMember">int file_open_flags</span>
 <span class="apiSignatureMember structSignatureMember">unsigned int notify_flags</span>
 <span class="apiSignatureMember structSignatureMember">git_checkout_notify_cb notify_cb</span>
-<span class="apiSignatureMember structSignatureMember">void *notify_payload</span>
 <span class="apiSignatureMember structSignatureMember">git_checkout_progress_cb progress_cb</span>
-<span class="apiSignatureMember structSignatureMember">void *progress_payload</span>
 <span class="apiSignatureMember structSignatureMember">git_strarray paths</span>
 <span class="apiSignatureMember structSignatureMember">git_tree *baseline</span>
 <span class="apiSignatureMember structSignatureMember">git_index *baseline_index</span>
@@ -175,7 +173,7 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
 <span class="apiSignatureMember structSignatureMember">const char *our_label</span>
 <span class="apiSignatureMember structSignatureMember">const char *their_label</span>
 <span class="apiSignatureMember structSignatureMember">git_checkout_perfdata_cb perfdata_cb</span>
-<span class="apiSignatureMember structSignatureMember">void *perfdata_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *payload</span>
           };
         </div>
 
@@ -271,17 +269,6 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
           </div>
           <div class="apiMember structMember">
             <div class="apiMemberType structMemberType">
-              void *
-            </div>
-            <div class="apiMemberName structMemberName">
-              notify_payload
-            </div>
-            <div class="apiMemberDescription structMemberDescription">
-              <p>Payload passed to notify_cb</p> 
-            </div>
-          </div>
-          <div class="apiMember structMember">
-            <div class="apiMemberType structMemberType">
               <a href="/docs/reference/main/checkout/git_checkout_progress_cb.html" class="apiLink callbackLink">git_checkout_progress_cb</a>
             </div>
             <div class="apiMemberName structMemberName">
@@ -289,17 +276,6 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
             </div>
             <div class="apiMemberDescription structMemberDescription">
               <p>Optional callback to notify the consumer of checkout progress.</p> 
-            </div>
-          </div>
-          <div class="apiMember structMember">
-            <div class="apiMemberType structMemberType">
-              void *
-            </div>
-            <div class="apiMemberName structMemberName">
-              progress_payload
-            </div>
-            <div class="apiMemberDescription structMemberDescription">
-              <p>Payload passed to progress_cb</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -395,10 +371,10 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
               void *
             </div>
             <div class="apiMemberName structMemberName">
-              perfdata_payload
+              payload
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>Payload passed to perfdata_cb</p> 
+              <p>Payload passed to all callback functions.</p> 
             </div>
           </div>
         </div>
@@ -435,7 +411,7 @@ use <a href="/docs/reference/main/checkout/git_checkout_options_init.html" class
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/checkout/git_checkout_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">

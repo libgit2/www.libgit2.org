@@ -147,6 +147,7 @@ use <a href="/docs/reference/main/stash/git_stash_apply_options_init.html" class
 <span class="apiSignatureMember structSignatureMember">git_checkout_options checkout_options</span>
 <span class="apiSignatureMember structSignatureMember">git_stash_apply_progress_cb progress_cb</span>
 <span class="apiSignatureMember structSignatureMember">void *progress_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *payload</span>
           };
         </div>
 
@@ -207,6 +208,17 @@ use <a href="/docs/reference/main/stash/git_stash_apply_options_init.html" class
               
             </div>
           </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>Optional payload to pass to callback.</p> 
+            </div>
+          </div>
         </div>
 
         <h3 class="apiParameterToHeader structParameterToHeader">Parameter To</h3>
@@ -229,7 +241,7 @@ use <a href="/docs/reference/main/stash/git_stash_apply_options_init.html" class
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/stash/git_stash_apply_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">

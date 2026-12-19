@@ -166,9 +166,10 @@ use <a href="/docs/reference/main/clone/git_clone_options_init.html" class="apiL
 <span class="apiSignatureMember structSignatureMember">git_clone_local_t local</span>
 <span class="apiSignatureMember structSignatureMember">const char *checkout_branch</span>
 <span class="apiSignatureMember structSignatureMember">git_repository_create_cb repository_cb</span>
-<span class="apiSignatureMember structSignatureMember">void *repository_cb_payload</span>
 <span class="apiSignatureMember structSignatureMember">git_remote_create_cb remote_cb</span>
+<span class="apiSignatureMember structSignatureMember">void *repository_cb_payload</span>
 <span class="apiSignatureMember structSignatureMember">void *remote_cb_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *payload</span>
           };
         </div>
 
@@ -253,17 +254,6 @@ use <a href="/docs/reference/main/clone/git_clone_options_init.html" class="apiL
           </div>
           <div class="apiMember structMember">
             <div class="apiMemberType structMemberType">
-              void *
-            </div>
-            <div class="apiMemberName structMemberName">
-              repository_cb_payload
-            </div>
-            <div class="apiMemberDescription structMemberDescription">
-              <p>An opaque payload to pass to the git_repository creation callback. This parameter is ignored unless repository_cb is non-NULL.</p> 
-            </div>
-          </div>
-          <div class="apiMember structMember">
-            <div class="apiMemberType structMemberType">
               <a href="/docs/reference/main/clone/git_remote_create_cb.html" class="apiLink callbackLink">git_remote_create_cb</a>
             </div>
             <div class="apiMemberName structMemberName">
@@ -278,10 +268,32 @@ use <a href="/docs/reference/main/clone/git_clone_options_init.html" class="apiL
               void *
             </div>
             <div class="apiMemberName structMemberName">
+              repository_cb_payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
               remote_cb_payload
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>An opaque payload to pass to the git_remote creation callback. This parameter is ignored unless remote_cb is non-NULL.</p> 
+              
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>A payload passed to <code><span class="codeWord">repository_cb</span></code> and <code><span class="codeWord">remote_cb</span></code>.</p> 
             </div>
           </div>
         </div>
@@ -303,7 +315,7 @@ use <a href="/docs/reference/main/clone/git_clone_options_init.html" class="apiL
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/clone/git_clone_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">

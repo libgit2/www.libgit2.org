@@ -100,8 +100,9 @@ layout: default
 <span class="apiSignatureMember structSignatureMember">git_oid_t oid_type</span>
 <span class="apiSignatureMember structSignatureMember">git_odb *odb</span>
 <span class="apiSignatureMember structSignatureMember">git_indexer_progress_cb progress_cb</span>
-<span class="apiSignatureMember structSignatureMember">void *progress_cb_payload</span>
 <span class="apiSignatureMember structSignatureMember">unsigned char verify</span>
+<span class="apiSignatureMember structSignatureMember">void *progress_cb_payload</span>
+<span class="apiSignatureMember structSignatureMember">void *payload</span>
           };
         </div>
 
@@ -159,18 +160,7 @@ layout: default
               progress_cb
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>progress_cb function to call with progress information</p> 
-            </div>
-          </div>
-          <div class="apiMember structMember">
-            <div class="apiMemberType structMemberType">
-              void *
-            </div>
-            <div class="apiMemberName structMemberName">
-              progress_cb_payload
-            </div>
-            <div class="apiMemberDescription structMemberDescription">
-              <p>progress_cb_payload payload for the progress callback</p> 
+              <p>function to call with progress information</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -182,6 +172,28 @@ layout: default
             </div>
             <div class="apiMemberDescription structMemberDescription">
               <p>Do connectivity checks for the received pack</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              progress_cb_payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              void *
+            </div>
+            <div class="apiMemberName structMemberName">
+              payload
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>payload for the progress callback</p> 
             </div>
           </div>
         </div>
@@ -203,7 +215,7 @@ layout: default
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/indexer/git_indexer_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaChanged structVersionDeltaChanged">
