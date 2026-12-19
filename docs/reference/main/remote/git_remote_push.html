@@ -141,11 +141,16 @@ layout: default
 the existing remote connection options will be discarded and the
 remote will now use the new options.</p>
 
+        <p>To push a local branch to a differently named remote branch, pass a
+refspec such as <code><span class="codeWord">refs/heads/topic:refs/heads/review</span></code> in <code><span class="codeWord">refspecs</span></code>.
+This updates <code><span class="codeWord">refs/heads/review</span></code> on the remote using the local
+<code><span class="codeWord">refs/heads/topic</span></code>. The local branch does not need to be checked out.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/remote.h#L1170" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/remote.h#L1175" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_remote_push(<span class="apiSignatureParameter functionSignatureParameter">git_remote *remote</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_strarray *refspecs</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_push_options *opts</span>);

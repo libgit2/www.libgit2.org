@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "d72bab4c7088e8974e1abe0cc513796adcd1fec8"
+    "commit": "c330f0ef93e046fa800336e877dcb9dfd3ffaa2a"
   },
   "groups": {
     "sys/alloc": {
@@ -43543,7 +43543,7 @@
           "name": "git_remote_push",
           "location": {
             "file": "remote.h",
-            "line": 1170,
+            "line": 1175,
             "column": 17
           },
           "returns": {
@@ -43572,7 +43572,8 @@
           ],
           "comment": [
             "Perform a push.",
-            "If options are specified and this remote is already connected then\n the existing remote connection options will be discarded and the\n remote will now use the new options."
+            "If options are specified and this remote is already connected then\n the existing remote connection options will be discarded and the\n remote will now use the new options.",
+            "To push a local branch to a differently named remote branch, pass a\n refspec such as `refs/heads/topic:refs/heads/review` in `refspecs`.\n This updates `refs/heads/review` on the remote using the local\n `refs/heads/topic`. The local branch does not need to be checked out."
           ],
           "group": "remote"
         },
@@ -43581,7 +43582,7 @@
           "name": "git_remote_stats",
           "location": {
             "file": "remote.h",
-            "line": 1181,
+            "line": 1186,
             "column": 42
           },
           "returns": {
@@ -43606,7 +43607,7 @@
           "name": "git_remote_autotag",
           "location": {
             "file": "remote.h",
-            "line": 1189,
+            "line": 1194,
             "column": 41
           },
           "returns": {
@@ -43631,7 +43632,7 @@
           "name": "git_remote_set_autotag",
           "location": {
             "file": "remote.h",
-            "line": 1202,
+            "line": 1207,
             "column": 17
           },
           "returns": {
@@ -43670,7 +43671,7 @@
           "name": "git_remote_prune_refs",
           "location": {
             "file": "remote.h",
-            "line": 1210,
+            "line": 1215,
             "column": 17
           },
           "returns": {
@@ -43695,7 +43696,7 @@
           "name": "git_remote_rename",
           "location": {
             "file": "remote.h",
-            "line": 1232,
+            "line": 1237,
             "column": 17
           },
           "returns": {
@@ -43741,7 +43742,7 @@
           "name": "git_remote_name_is_valid",
           "location": {
             "file": "remote.h",
-            "line": 1245,
+            "line": 1250,
             "column": 17
           },
           "returns": {
@@ -43772,7 +43773,7 @@
           "name": "git_remote_delete",
           "location": {
             "file": "remote.h",
-            "line": 1257,
+            "line": 1262,
             "column": 17
           },
           "returns": {
@@ -43804,7 +43805,7 @@
           "name": "git_remote_default_branch",
           "location": {
             "file": "remote.h",
-            "line": 1275,
+            "line": 1280,
             "column": 17
           },
           "returns": {
