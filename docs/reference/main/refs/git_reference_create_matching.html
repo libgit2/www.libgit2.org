@@ -167,22 +167,24 @@ the characters '~', '^', ':', '
 sequences &quot;..&quot; and &quot;@{&quot; which have special meaning to revparse.</li>
 </ol>
 
-        <p>This function will return an error if a reference already exists with the
-given name unless <code><span class="codeWord">force</span></code> is true, in which case it will be overwritten.</p>
+        <p>To update an existing reference, set <code><span class="codeWord">force</span></code> to true. This permits
+overwriting the reference but does not bypass the <code><span class="codeWord">current_id</span></code> check.
+If <code><span class="codeWord">force</span></code> is false, the operation can only create a new reference.</p>
+
+        <p>Pass the object id you read in <code><span class="codeWord">current_id</span></code> to update the reference
+only if it still points to that object. Pass an all-zero object id
+to require that the reference does not exist, or NULL to skip the
+comparison.</p>
 
         <p>The message for the reflog will be ignored if the reference does
 not belong in the standard set (HEAD, branches and remote-tracking
 branches) and it does not have a reflog.</p>
 
-        <p>It will return GIT_EMODIFIED if the reference's value at the time
-of updating does not match the one passed through <code><span class="codeWord">current_id</span></code>
-(i.e. if the ref has changed since the user read it).</p>
-
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/refs.h#L250" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/refs.h#L254" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_reference_create_matching(<span class="apiSignatureParameter functionSignatureParameter">git_reference **out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *name</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_oid *id</span>, <span class="apiSignatureParameter functionSignatureParameter">int force</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_oid *current_id</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *log_message</span>);
@@ -257,7 +259,7 @@ of updating does not match the one passed through <code><span class="codeWord">c
               force
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>Overwrite existing references</p> 
+              <p>Allow overwriting an existing reference</p> 
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
@@ -271,7 +273,7 @@ of updating does not match the one passed through <code><span class="codeWord">c
               current_id
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>The expected value of the reference at the time of update</p> 
+              <p>Expected object id, an all-zero id for a new reference, or NULL to skip the comparison</p> 
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
@@ -296,7 +298,7 @@ of updating does not match the one passed through <code><span class="codeWord">c
             int
           </div>
           <div class="apiReturnDescription functionReturnDescription">
-            <p>0 on success, GIT_EMODIFIED if the value of the reference has changed, GIT_EEXISTS, GIT_EINVALIDSPEC or an error code</p> 
+            <p>0 on success, GIT_EMODIFIED for a mismatched reference value, GIT_ENOTFOUND if <code><span class="codeWord">current_id</span></code> is nonzero and the reference is missing, GIT_EEXISTS, GIT_EINVALIDSPEC or an error code</p> 
           </div>
         </div>
         <h3 class="apiVersionsHeader functionVersionsHeader">Versions</h3>

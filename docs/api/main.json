@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "1f2d4f3f91b423b5afbf27a8592d60970085facb"
+    "commit": "7d179f79d6aeb2bbde6177151aec5dbf4636a130"
   },
   "groups": {
     "sys/alloc": {
@@ -39257,12 +39257,12 @@
           "name": "git_reference_create_matching",
           "location": {
             "file": "refs.h",
-            "line": 250,
+            "line": 254,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "0 on success, GIT_EMODIFIED if the value of the reference\n has changed, GIT_EEXISTS, GIT_EINVALIDSPEC or an error code"
+            "comment": "0 on success, GIT_EMODIFIED for a mismatched reference value,\n GIT_ENOTFOUND if `current_id` is nonzero and the reference is missing,\n GIT_EEXISTS, GIT_EINVALIDSPEC or an error code"
           },
           "params": [
             {
@@ -39293,13 +39293,13 @@
               "name": "force",
               "type": "int",
               "direction": "in",
-              "comment": "Overwrite existing references"
+              "comment": "Allow overwriting an existing reference"
             },
             {
               "name": "current_id",
               "type": "const git_oid *",
               "direction": "in",
-              "comment": "The expected value of the reference at the time of update"
+              "comment": "Expected object id, an all-zero id for a new reference,\n or NULL to skip the comparison"
             },
             {
               "name": "log_message",
@@ -39314,9 +39314,9 @@
             "The direct reference will be created in the repository and written to\n the disk.  The generated reference object must be freed by the user.",
             "Valid reference names must follow one of two patterns:",
             "1. Top-level names must contain only capital letters and underscores,\n    and must begin and end with a letter. (e.g. \"HEAD\", \"ORIG_HEAD\").\n 2. Names prefixed with \"refs/\" can be almost anything.  You must avoid\n    the characters '~', '^', ':', '\n\\\n', '?', '[', and '*', and the\n    sequences \"..\" and \"@{\" which have special meaning to revparse.",
-            "This function will return an error if a reference already exists with the\n given name unless `force` is true, in which case it will be overwritten.",
-            "The message for the reflog will be ignored if the reference does\n not belong in the standard set (HEAD, branches and remote-tracking\n branches) and it does not have a reflog.",
-            "It will return GIT_EMODIFIED if the reference's value at the time\n of updating does not match the one passed through `current_id`\n (i.e. if the ref has changed since the user read it)."
+            "To update an existing reference, set `force` to true. This permits\n overwriting the reference but does not bypass the `current_id` check.\n If `force` is false, the operation can only create a new reference.",
+            "Pass the object id you read in `current_id` to update the reference\n only if it still points to that object. Pass an all-zero object id\n to require that the reference does not exist, or NULL to skip the\n comparison.",
+            "The message for the reflog will be ignored if the reference does\n not belong in the standard set (HEAD, branches and remote-tracking\n branches) and it does not have a reflog."
           ],
           "group": "refs"
         },
@@ -39325,7 +39325,7 @@
           "name": "git_reference_target",
           "location": {
             "file": "refs.h",
-            "line": 272,
+            "line": 276,
             "column": 29
           },
           "returns": {
@@ -39352,7 +39352,7 @@
           "name": "git_reference_target_peel",
           "location": {
             "file": "refs.h",
-            "line": 283,
+            "line": 287,
             "column": 29
           },
           "returns": {
@@ -39378,7 +39378,7 @@
           "name": "git_reference_symbolic_target",
           "location": {
             "file": "refs.h",
-            "line": 293,
+            "line": 297,
             "column": 26
           },
           "returns": {
@@ -39404,7 +39404,7 @@
           "name": "git_reference_type",
           "location": {
             "file": "refs.h",
-            "line": 303,
+            "line": 307,
             "column": 29
           },
           "returns": {
@@ -39430,7 +39430,7 @@
           "name": "git_reference_name",
           "location": {
             "file": "refs.h",
-            "line": 313,
+            "line": 317,
             "column": 26
           },
           "returns": {
@@ -39456,7 +39456,7 @@
           "name": "git_reference_resolve",
           "location": {
             "file": "refs.h",
-            "line": 331,
+            "line": 335,
             "column": 17
           },
           "returns": {
@@ -39490,7 +39490,7 @@
           "name": "git_reference_owner",
           "location": {
             "file": "refs.h",
-            "line": 341,
+            "line": 345,
             "column": 30
           },
           "returns": {
@@ -39515,7 +39515,7 @@
           "name": "git_reference_symbolic_set_target",
           "location": {
             "file": "refs.h",
-            "line": 363,
+            "line": 367,
             "column": 17
           },
           "returns": {
@@ -39561,7 +39561,7 @@
           "name": "git_reference_set_target",
           "location": {
             "file": "refs.h",
-            "line": 383,
+            "line": 387,
             "column": 17
           },
           "returns": {
@@ -39605,7 +39605,7 @@
           "name": "git_reference_rename",
           "location": {
             "file": "refs.h",
-            "line": 413,
+            "line": 417,
             "column": 17
           },
           "returns": {
@@ -39658,7 +39658,7 @@
           "name": "git_reference_delete",
           "location": {
             "file": "refs.h",
-            "line": 433,
+            "line": 437,
             "column": 17
           },
           "returns": {
@@ -39685,7 +39685,7 @@
           "name": "git_reference_remove",
           "location": {
             "file": "refs.h",
-            "line": 445,
+            "line": 449,
             "column": 17
           },
           "returns": {
@@ -39717,7 +39717,7 @@
           "name": "git_reference_list",
           "location": {
             "file": "refs.h",
-            "line": 459,
+            "line": 463,
             "column": 17
           },
           "returns": {
@@ -39753,7 +39753,7 @@
           ],
           "location": {
             "file": "refs.h",
-            "line": 470,
+            "line": 474,
             "column": 26
           },
           "see": [
@@ -39792,7 +39792,7 @@
           ],
           "location": {
             "file": "refs.h",
-            "line": 481,
+            "line": 485,
             "column": 26
           },
           "see": [
@@ -39828,7 +39828,7 @@
           "name": "git_reference_foreach",
           "location": {
             "file": "refs.h",
-            "line": 499,
+            "line": 503,
             "column": 17
           },
           "returns": {
@@ -39868,7 +39868,7 @@
           "name": "git_reference_foreach_name",
           "location": {
             "file": "refs.h",
-            "line": 517,
+            "line": 521,
             "column": 17
           },
           "returns": {
@@ -39907,7 +39907,7 @@
           "name": "git_reference_dup",
           "location": {
             "file": "refs.h",
-            "line": 531,
+            "line": 535,
             "column": 17
           },
           "returns": {
@@ -39939,7 +39939,7 @@
           "name": "git_reference_free",
           "location": {
             "file": "refs.h",
-            "line": 538,
+            "line": 542,
             "column": 18
           },
           "returns": {
@@ -39963,7 +39963,7 @@
           "name": "git_reference_cmp",
           "location": {
             "file": "refs.h",
-            "line": 547,
+            "line": 551,
             "column": 17
           },
           "returns": {
@@ -39994,7 +39994,7 @@
           "name": "git_reference_iterator_new",
           "location": {
             "file": "refs.h",
-            "line": 558,
+            "line": 562,
             "column": 17
           },
           "returns": {
@@ -40025,7 +40025,7 @@
           "name": "git_reference_iterator_glob_new",
           "location": {
             "file": "refs.h",
-            "line": 571,
+            "line": 575,
             "column": 17
           },
           "returns": {
@@ -40062,7 +40062,7 @@
           "name": "git_reference_next",
           "location": {
             "file": "refs.h",
-            "line": 583,
+            "line": 587,
             "column": 17
           },
           "returns": {
@@ -40093,7 +40093,7 @@
           "name": "git_reference_next_name",
           "location": {
             "file": "refs.h",
-            "line": 598,
+            "line": 602,
             "column": 17
           },
           "returns": {
@@ -40125,7 +40125,7 @@
           "name": "git_reference_iterator_free",
           "location": {
             "file": "refs.h",
-            "line": 605,
+            "line": 609,
             "column": 18
           },
           "returns": {
@@ -40149,7 +40149,7 @@
           "name": "git_reference_foreach_glob",
           "location": {
             "file": "refs.h",
-            "line": 625,
+            "line": 629,
             "column": 17
           },
           "returns": {
@@ -40195,7 +40195,7 @@
           "name": "git_reference_has_log",
           "location": {
             "file": "refs.h",
-            "line": 639,
+            "line": 643,
             "column": 17
           },
           "returns": {
@@ -40226,7 +40226,7 @@
           "name": "git_reference_ensure_log",
           "location": {
             "file": "refs.h",
-            "line": 651,
+            "line": 655,
             "column": 17
           },
           "returns": {
@@ -40258,7 +40258,7 @@
           "name": "git_reference_is_branch",
           "location": {
             "file": "refs.h",
-            "line": 661,
+            "line": 665,
             "column": 17
           },
           "returns": {
@@ -40283,7 +40283,7 @@
           "name": "git_reference_is_remote",
           "location": {
             "file": "refs.h",
-            "line": 671,
+            "line": 675,
             "column": 17
           },
           "returns": {
@@ -40308,7 +40308,7 @@
           "name": "git_reference_is_tag",
           "location": {
             "file": "refs.h",
-            "line": 681,
+            "line": 685,
             "column": 17
           },
           "returns": {
@@ -40333,7 +40333,7 @@
           "name": "git_reference_is_note",
           "location": {
             "file": "refs.h",
-            "line": 691,
+            "line": 695,
             "column": 17
           },
           "returns": {
@@ -40392,7 +40392,7 @@
           ],
           "location": {
             "file": "refs.h",
-            "line": 696,
+            "line": 700,
             "column": 9
           },
           "group": "refs"
@@ -40402,7 +40402,7 @@
           "name": "git_reference_normalize_name",
           "location": {
             "file": "refs.h",
-            "line": 747,
+            "line": 751,
             "column": 17
           },
           "returns": {
@@ -40448,7 +40448,7 @@
           "name": "git_reference_peel",
           "location": {
             "file": "refs.h",
-            "line": 768,
+            "line": 772,
             "column": 17
           },
           "returns": {
@@ -40488,7 +40488,7 @@
           "name": "git_reference_name_is_valid",
           "location": {
             "file": "refs.h",
-            "line": 788,
+            "line": 792,
             "column": 17
           },
           "returns": {
@@ -40521,7 +40521,7 @@
           "name": "git_reference_shorthand",
           "location": {
             "file": "refs.h",
-            "line": 802,
+            "line": 806,
             "column": 26
           },
           "returns": {
