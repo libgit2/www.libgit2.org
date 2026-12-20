@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "864bbad0fa11e3f96c9c752755a3f731cec2a80a"
+    "commit": "1f2d4f3f91b423b5afbf27a8592d60970085facb"
   },
   "groups": {
     "sys/alloc": {
@@ -45745,12 +45745,12 @@
           "name": "git_repository_state",
           "location": {
             "file": "repository.h",
-            "line": 947,
+            "line": 949,
             "column": 17
           },
           "returns": {
             "type": "int",
-            "comment": "The state of the repository"
+            "comment": "A `git_repository_state_t` value on success, or a negative value\n         on error. If no operation is in progress, returns\n         `GIT_REPOSITORY_STATE_NONE`."
           },
           "params": [
             {
@@ -45770,7 +45770,7 @@
           "name": "git_repository_set_namespace",
           "location": {
             "file": "repository.h",
-            "line": 961,
+            "line": 963,
             "column": 17
           },
           "returns": {
@@ -45802,7 +45802,7 @@
           "name": "git_repository_get_namespace",
           "location": {
             "file": "repository.h",
-            "line": 969,
+            "line": 971,
             "column": 26
           },
           "returns": {
@@ -45827,7 +45827,7 @@
           "name": "git_repository_is_shallow",
           "location": {
             "file": "repository.h",
-            "line": 978,
+            "line": 980,
             "column": 17
           },
           "returns": {
@@ -45852,7 +45852,7 @@
           "name": "git_repository_ident",
           "location": {
             "file": "repository.h",
-            "line": 991,
+            "line": 993,
             "column": 17
           },
           "returns": {
@@ -45890,7 +45890,7 @@
           "name": "git_repository_set_ident",
           "location": {
             "file": "repository.h",
-            "line": 1005,
+            "line": 1007,
             "column": 17
           },
           "returns": {
@@ -45928,7 +45928,7 @@
           "name": "git_repository_oid_type",
           "location": {
             "file": "repository.h",
-            "line": 1013,
+            "line": 1015,
             "column": 23
           },
           "returns": {
@@ -45953,7 +45953,7 @@
           "name": "git_repository_commit_parents",
           "location": {
             "file": "repository.h",
-            "line": 1024,
+            "line": 1026,
             "column": 17
           },
           "returns": {
