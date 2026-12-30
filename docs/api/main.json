@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "5d32a5d0df929a6877eaadc61e199c3db574ae43"
+    "commit": "52053c7becb5233a47fada2ff1f7c517430ff623"
   },
   "groups": {
     "sys/alloc": {
@@ -8501,7 +8501,7 @@
               "name": "GIT_FEATURE_I18N",
               "value": "64",
               "comment": [
-                "Internationalization support for filename translation"
+                "Internationalization support for filenames and text encodings"
               ]
             },
             {
