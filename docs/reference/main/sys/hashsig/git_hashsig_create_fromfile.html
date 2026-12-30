@@ -138,14 +138,14 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Compute a similarity signature for a text file</p>
 
-        <p>This walks through the file, only loading a maximum of 4K of file data at
-a time. Otherwise, it acts just like <a href="/docs/reference/main/sys/hashsig/git_hashsig_create.html" class="apiLink functionLink"><code><span class="codeWord">git_hashsig_create</span></code></a>.</p>
+        <p>This loads the entire file. Otherwise, it acts just like
+<a href="/docs/reference/main/sys/hashsig/git_hashsig_create.html" class="apiLink functionLink"><code><span class="codeWord">git_hashsig_create</span></code></a>.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/sys/hashsig.h#L91" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/sys/hashsig.h#L90" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_hashsig_create_fromfile(<span class="apiSignatureParameter functionSignatureParameter">git_hashsig **out</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *path</span>, <span class="apiSignatureParameter functionSignatureParameter">git_hashsig_option_t opts</span>);

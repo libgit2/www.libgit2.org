@@ -138,15 +138,14 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Compute a similarity signature for a text buffer</p>
 
-        <p>If you have passed the option GIT_HASHSIG_IGNORE_WHITESPACE, then the
-whitespace will be removed from the buffer while it is being processed,
-modifying the buffer in place. Sorry about that!</p>
+        <p>Files are scored like core git's rename detection, unless you have
+passed an option to ignore whitespace.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/sys/hashsig.h#L72" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/sys/hashsig.h#L71" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_hashsig_create(<span class="apiSignatureParameter functionSignatureParameter">git_hashsig **out</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *buf</span>, <span class="apiSignatureParameter functionSignatureParameter">size_t buflen</span>, <span class="apiSignatureParameter functionSignatureParameter">git_hashsig_option_t opts</span>);
