@@ -592,11 +592,23 @@ Latin-1, and converted, for compatibility with git. This
 defaults to disabled.</p>
 </blockquote>
 
+        <p>opts(GIT_OPT_ENABLE_BACKGROUND_INDEXING, int enabled)
+&gt; Begin resolving the objects in a packfile while it is still
+&gt; being received, during a fetch or clone or when using a
+&gt; <a href="/docs/reference/main/indexer/git_indexer.html" class="apiLink objectLink"><code><span class="codeWord">git_indexer</span></code></a>. This reduces the time to complete a download, but
+&gt; may use more CPU time, and threads will continue to run between
+&gt; calls to <a href="/docs/reference/main/indexer/git_indexer_append.html" class="apiLink functionLink"><code><span class="codeWord">git_indexer_append</span></code></a>, or during calls to your
+&gt; callbacks. When disabled, objects are resolved once the entire
+&gt; packfile is received; this still uses several threads, but only
+&gt; until <a href="/docs/reference/main/indexer/git_indexer_commit.html" class="apiLink functionLink"><code><span class="codeWord">git_indexer_commit</span></code></a> returns. This applies to indexers
+&gt; that are created after it is set. This defaults to enabled, and
+&gt; has no effect when libgit2 is built without thread support.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/common.h#L603" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/common.h#L616" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_libgit2_opts(<span class="apiSignatureParameter functionSignatureParameter">int option</span>);

@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "0664f99e2014124dad704ec3de6b9482470c22d4"
+    "commit": "4552caeac0f056cbfb85d67ac08619697cf092d2"
   },
   "groups": {
     "sys/alloc": {
@@ -8767,6 +8767,9 @@
             },
             {
               "name": "GIT_OPT_ENABLE_STRICT_COMMIT_ENCODING"
+            },
+            {
+              "name": "GIT_OPT_ENABLE_BACKGROUND_INDEXING"
             }
           ],
           "comment": [
@@ -8785,7 +8788,7 @@
           "name": "git_libgit2_opts",
           "location": {
             "file": "common.h",
-            "line": 603,
+            "line": 616,
             "column": 17
           },
           "returns": {
@@ -8884,7 +8887,8 @@
             "opts(GIT_OPT_GET_PACK_MAX_OBJECT_SIZE, size_t *out)\n      > Gets the maximum size of a declared packfile object. This can\n      > be used to limit maximum memory usage when fetching from a\n      > remote.",
             "opts(GIT_OPT_SET_PACK_MAX_OBJECT_SIZE, size_t object_size)\n      > Set the maximum size of an object that libgit2 will allow in\n      > a pack file when downloading a pack file from a remote.\n      > The default is 2 GiB.",
             "opts(GIT_OPT_ENABLE_STRICT_COMMIT_ENCODING, int enabled)",
-            "> Reject text that is not valid UTF-8 when creating a commit,\n\t\t> with `GIT_EINVALID`, unless the commit has another encoding.\n\t\t> When this is disabled, any invalid bytes are treated as\n\t\t> Latin-1, and converted, for compatibility with git. This\n\t\t> defaults to disabled."
+            "> Reject text that is not valid UTF-8 when creating a commit,\n\t\t> with `GIT_EINVALID`, unless the commit has another encoding.\n\t\t> When this is disabled, any invalid bytes are treated as\n\t\t> Latin-1, and converted, for compatibility with git. This\n\t\t> defaults to disabled.",
+            "opts(GIT_OPT_ENABLE_BACKGROUND_INDEXING, int enabled)\n      > Begin resolving the objects in a packfile while it is still\n      > being received, during a fetch or clone or when using a\n      > `git_indexer`. This reduces the time to complete a download, but\n      > may use more CPU time, and threads will continue to run between\n      > calls to `git_indexer_append`, or during calls to your\n      > callbacks. When disabled, objects are resolved once the entire\n      > packfile is received; this still uses several threads, but only\n      > until `git_indexer_commit` returns. This applies to indexers\n      > that are created after it is set. This defaults to enabled, and\n      > has no effect when libgit2 is built without thread support."
           ],
           "group": "common"
         },
@@ -8912,7 +8916,7 @@
           ],
           "location": {
             "file": "common.h",
-            "line": 610,
+            "line": 623,
             "column": 9
           },
           "group": "common",
@@ -8925,7 +8929,7 @@
           "name": "git_libgit2_buildinfo",
           "location": {
             "file": "common.h",
-            "line": 625,
+            "line": 638,
             "column": 26
           },
           "returns": {
@@ -26603,7 +26607,7 @@
           "name": "git_indexer_append",
           "location": {
             "file": "indexer.h",
-            "line": 151,
+            "line": 155,
             "column": 17
           },
           "returns": {
@@ -26633,11 +26637,12 @@
               "name": "stats",
               "type": "git_indexer_progress *",
               "direction": "in",
-              "comment": "stat storage"
+              "comment": "stat storage, or NULL"
             }
           ],
           "comment": [
-            "Add data to the indexer"
+            "Add data to the indexer",
+            "Initialize `stats` to zero before the first call. If you count the bytes\n that you receive in its `received_bytes`, then that is reported when it's\n larger than the size of the packfile data."
           ],
           "group": "indexer"
         },
@@ -26646,7 +26651,7 @@
           "name": "git_indexer_commit",
           "location": {
             "file": "indexer.h",
-            "line": 162,
+            "line": 166,
             "column": 17
           },
           "returns": {
@@ -26678,7 +26683,7 @@
           "name": "git_indexer_hash",
           "location": {
             "file": "indexer.h",
-            "line": 175,
+            "line": 179,
             "column": 29
           },
           "returns": {
@@ -26707,7 +26712,7 @@
           "name": "git_indexer_name",
           "location": {
             "file": "indexer.h",
-            "line": 187,
+            "line": 191,
             "column": 26
           },
           "returns": {
@@ -26733,7 +26738,7 @@
           "name": "git_indexer_free",
           "location": {
             "file": "indexer.h",
-            "line": 194,
+            "line": 202,
             "column": 18
           },
           "returns": {
@@ -26748,7 +26753,8 @@
             }
           ],
           "comment": [
-            "Free the indexer and its resources"
+            "Free the indexer and its resources",
+            "This can be called before the packfile is complete, to abandon it. Any\n background work is stopped before this returns, and the temporary\n packfile is removed."
           ],
           "group": "indexer"
         }

@@ -150,11 +150,15 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Free the indexer and its resources</p>
 
+        <p>This can be called before the packfile is complete, to abandon it. Any
+background work is stopped before this returns, and the temporary
+packfile is removed.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/indexer.h#L194" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/indexer.h#L202" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           void git_indexer_free(<span class="apiSignatureParameter functionSignatureParameter">git_indexer *idx</span>);
