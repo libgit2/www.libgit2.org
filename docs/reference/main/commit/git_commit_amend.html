@@ -157,8 +157,14 @@ rewrite the following commits to reach a ref, pass this as NULL and
 update the rest of the commit chain and ref separately.</p>
 
         <p>Unlike <code><span class="codeWord">git_commit_create()</span></code>, the <code><span class="codeWord">author</span></code>, <code><span class="codeWord">committer</span></code>, <code><span class="codeWord">message</span></code>,
-<code><span class="codeWord">message_encoding</span></code>, and <code><span class="codeWord">tree</span></code> parameters can be NULL in which case this
-will use the values from the original <code><span class="codeWord">commit_to_amend</span></code>.</p>
+and <code><span class="codeWord">tree</span></code> parameters can be NULL in which case this will use the values
+from the original <code><span class="codeWord">commit_to_amend</span></code>.</p>
+
+        <p>Text from the original commit is converted to <code><span class="codeWord">message_encoding</span></code>, or to
+UTF-8 if that is NULL. If it cannot be converted to UTF-8, then any
+bytes that are not valid UTF-8 are treated as Latin-1. If it cannot be
+converted to another encoding, then it is used as it is; the original
+encoding is also kept, unless a <code><span class="codeWord">message</span></code> is given.</p>
 
         <p>All parameters have the same meanings as in <code><span class="codeWord">git_commit_create()</span></code>.</p>
 
@@ -166,7 +172,7 @@ will use the values from the original <code><span class="codeWord">commit_to_ame
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L760" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L777" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_commit_amend(<span class="apiSignatureParameter functionSignatureParameter">git_oid *id</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_commit *commit_to_amend</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *update_ref</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_signature *author</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_signature *committer</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *message_encoding</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *message</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_tree *tree</span>);

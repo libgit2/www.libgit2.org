@@ -144,7 +144,7 @@ invocation.</p>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/rebase.h#L364" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/rebase.h#L367" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_rebase_commit(<span class="apiSignatureParameter functionSignatureParameter">git_oid *id</span>, <span class="apiSignatureParameter functionSignatureParameter">git_rebase *rebase</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_signature *author</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_signature *committer</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *message_encoding</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *message</span>);
@@ -219,7 +219,7 @@ invocation.</p>
               message_encoding
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>The encoding for the message in the commit, represented with a standard encoding name. If message is NULL, this should also be NULL, and the encoding from the original commit will be maintained. If message is specified, this may be NULL to indicate that &quot;UTF-8&quot; is to be used.</p> 
+              <p>The encoding for the message in the commit, represented with a standard encoding name, or NULL to indicate that &quot;UTF-8&quot; is to be used. The author and message from the original commit are converted to this encoding. If they cannot be converted to UTF-8, then any bytes that are not valid UTF-8 are treated as Latin-1. If they cannot be converted to another encoding, then they are used as they are, and the original encoding is also kept, unless a message is specified.</p> 
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">

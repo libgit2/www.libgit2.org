@@ -89,13 +89,17 @@ layout: default
         <p>Get the committer of a commit, using the mailmap to map names and email
 addresses to canonical real names and email addresses.</p>
 
+        <p>The signature is converted to UTF-8 before it's looked up in the mailmap,
+which should also be UTF-8. If the commit's text cannot be converted then
+the signature is used as it is.</p>
+
         <p>Call <a href="/docs/reference/main/signature/git_signature_free.html" class="apiLink functionLink"><code><span class="codeWord">git_signature_free</span></code></a> to free the signature.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L190" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L194" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_commit_committer_with_mailmap(<span class="apiSignatureParameter functionSignatureParameter">git_signature **out</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_commit *commit</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_mailmap *mailmap</span>);
