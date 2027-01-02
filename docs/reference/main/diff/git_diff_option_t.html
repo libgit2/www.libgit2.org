@@ -456,6 +456,17 @@ in via the <code><span class="codeWord">flags</span></code> value in the <a href
           </div>
           <div class="apiMember enumMember">
             <div class="apiMemberName enumMemberName">
+              GIT_DIFF_SKIP_ID_CALCULATION
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              (1 << 27)
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Do not calculate object IDs only to report them in the delta. IDs that were not needed to produce the diff will be zero, without <a href="/docs/reference/main/diff/git_diff_flag_t.html#GIT_DIFF_FLAG_VALID_ID" class="apiLink enumLink"><code><span class="codeWord">GIT_DIFF_FLAG_VALID_ID</span></code></a>. Patches created with this option may not be suitable for a three-way or binary apply.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
               GIT_DIFF_PATIENCE
             </div>
             <div class="apiMemberValue enumMemberValue">
@@ -491,7 +502,7 @@ in via the <code><span class="codeWord">flags</span></code> value in the <a href
         <h3 class="apiVersionsHeader enumVersionsHeader">Versions</h3>
         <div class="apiVersions enumVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged enumVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged enumVersionDeltaChanged">
             <a href="/docs/reference/main/diff/git_diff_option_t.html" class="apiVersionLink enumVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaChanged enumVersionDeltaChanged">

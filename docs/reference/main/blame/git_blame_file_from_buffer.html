@@ -44,13 +44,22 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Get the blame for a single file in the repository, using the specified
 buffer contents as the uncommitted changes of the file (the working
-directory contents).</p>
+directory contents). The contents are filtered as if the file were being
+added to the repository, unless <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_DISABLE_FILTERS" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_DISABLE_FILTERS</span></code></a> is set.</p>
+
+        <p>Lines that are not in the newest commit have the status
+<a href="/docs/reference/main/blame/git_blame_hunk_status_t.html#GIT_BLAME_HUNK_UNCOMMITTED" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_HUNK_UNCOMMITTED</span></code></a>; their signatures and summary are
+placeholders that describe an uncommitted change.</p>
+
+        <p>The file must be in the newest commit or in the index, which is used to
+find uncommitted renames and copies. During a merge, lines can also come
+from the commits that are being merged.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L353" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L489" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_blame_file_from_buffer(<span class="apiSignatureParameter functionSignatureParameter">git_blame **out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *path</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *contents</span>, <span class="apiSignatureParameter functionSignatureParameter">size_t contents_len</span>, <span class="apiSignatureParameter functionSignatureParameter">git_blame_options *options</span>);
@@ -111,7 +120,7 @@ directory contents).</p>
               contents
             </div>
             <div class="apiParameterDescription functionParameterDescription">
-              <p>the uncommitted changes</p> 
+              <p>the uncommitted changes, or NULL to blame the file in the newest commit</p> 
             </div>
           </div>
           <div class="apiParameter functionParameter apiParameterIn functionParameterIn">

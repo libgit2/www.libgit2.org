@@ -1,0 +1,138 @@
+---
+title: git_blame_update_from_buffer (libgit2 main)
+layout: default
+---
+
+      <div class="api function">
+        <div class="apiBreadcrumb functionBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/blame/index.html">blame</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader functionHeader">
+          <h2 class="apiName functionName">git_blame_update_from_buffer</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea functionHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox functionHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults functionHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect functionHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/blame/git_blame_update_from_buffer.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription functionDescription">
+        <p>Get blame data for a file that has been modified in memory, using an
+existing blame of the file instead of walking its history again.</p>
+
+        <p>This creates a new blame; <code><span class="codeWord">base</span></code> is not modified, and may be freed
+before the new blame is.</p>
+
+        <p>The buffer is filtered, and lines that differ from <code><span class="codeWord">base</span></code> are described,
+in the same way as in <a href="/docs/reference/main/blame/git_blame_file_from_buffer.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_file_from_buffer</span></code></a>.</p>
+
+        <p>If <code><span class="codeWord">base</span></code> looked for moved or copied lines, then the buffer is blamed
+again, since they can only be found by walking the history.</p>
+
+        <p>If <code><span class="codeWord">base</span></code> was limited to some lines, then the new blame has the lines
+with the same numbers, and may include unchanged lines that <code><span class="codeWord">base</span></code> did
+not blame. These have the status
+<a href="/docs/reference/main/blame/git_blame_hunk_status_t.html#GIT_BLAME_HUNK_UNBLAMED" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_HUNK_UNBLAMED</span></code></a>, and their signatures and summary are NULL.</p>
+
+        </div>
+
+        <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
+        <div class="apiSignatureLink functionSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L549" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiSignature functionSignature">
+          int git_blame_update_from_buffer(<span class="apiSignatureParameter functionSignatureParameter">git_blame **out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_blame *base</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *buffer</span>, <span class="apiSignatureParameter functionSignatureParameter">size_t buffer_len</span>);
+        </div>
+
+        <h3 class="apiParametersHeader functionParametersHeader">Parameters</h3>
+        <div class="apiParameters functionParameters">
+          <div class="apiParameter functionParameter apiParameterOut functionParameterOut">
+            <div class="apiParameterType functionParameterType">
+              <a href="/docs/reference/main/blame/git_blame.html" class="apiLink objectLink">git_blame **</a>
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionOut functionParameterDirectionOut">
+              Out
+            </div>
+            <div class="apiParameterName functionParameterName">
+              out
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>pointer that will receive the resulting blame data</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              <a href="/docs/reference/main/blame/git_blame.html" class="apiLink objectLink">git_blame *</a>
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              base
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>existing blame of the file (usually the output from git_blame_file); set its <code><span class="codeWord">newest_commit</span></code> to compare the buffer to a commit instead of the working directory</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              const char *
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              buffer
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>the (possibly) modified contents of the file</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              size_t
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              buffer_len
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>number of valid bytes in the buffer</p> 
+            </div>
+          </div>
+        </div>
+
+        <h3 class="apiReturnHeader functionReturnHeader">Returns</h3>
+        <div class="apiReturn functionReturn">
+          <div class="apiReturnType functionReturnType">
+            int
+          </div>
+          <div class="apiReturnDescription functionReturnDescription">
+            <p>0 on success, or an error code</p> 
+          </div>
+        </div>
+        <h3 class="apiVersionsHeader functionVersionsHeader">Versions</h3>
+        <div class="apiVersions functionVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced functionVersionDeltaIntroduced">
+            <a href="/docs/reference/main/blame/git_blame_update_from_buffer.html" class="apiVersionLink functionVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

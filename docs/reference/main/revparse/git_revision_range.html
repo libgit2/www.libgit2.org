@@ -1,0 +1,101 @@
+---
+title: git_revision_range (libgit2 main)
+layout: default
+---
+
+      <div class="api struct">
+        <div class="apiBreadcrumb structBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/revparse/index.html">revparse</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader structHeader">
+          <h2 class="apiName structName">git_revision_range</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea structHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox structHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults structHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect structHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/revparse/git_revision_range.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription structDescription">
+        <p>The commits named by a list of revisions: output of a <a href="/docs/reference/main/revparse/git_revparse_many.html" class="apiLink functionLink"><code><span class="codeWord">git_revparse_many</span></code></a>
+operation. Release it with <a href="/docs/reference/main/revparse/git_revision_range_dispose.html" class="apiLink functionLink"><code><span class="codeWord">git_revision_range_dispose</span></code></a>.</p>
+
+        </div>
+
+        <h3 class="apiSignatureHeader structSignatureHeader">Signature</h3>
+        <div class="apiSignatureLink structSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/revparse.h#L117" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiSignature structSignature">
+          typedef struct git_revision_range {
+<span class="apiSignatureMember structSignatureMember">git_oidarray include</span>
+<span class="apiSignatureMember structSignatureMember">git_oidarray exclude</span>
+          };
+        </div>
+
+        <h3 class="apiMembersHeader structMembersHeader">Members</h3>
+        <div class="apiMembers structMembers">
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/oidarray/git_oidarray.html" class="apiLink structLink">git_oidarray</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              include
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The commits to start from, in the order that they were given. A commit that was given more than once is repeated.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/oidarray/git_oidarray.html" class="apiLink structLink">git_oidarray</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              exclude
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The commits to stop at; their ancestors are excluded, too.</p> 
+            </div>
+          </div>
+        </div>
+
+        <h3 class="apiReturnedByHeader structReturnedByHeader">Returned By</h3>
+        <div class="apiReturnedBy structReturnedBy">
+          <ul>
+          <li>
+            <a href="/docs/reference/main/revparse/git_revparse_many.html" className="apiLink functionLink">git_revparse_many</a>
+          </li>
+          </ul>
+        </div>
+
+        <h3 class="apiParameterToHeader structParameterToHeader">Parameter To</h3>
+        <div class="apiParameterTo structParameterTo">
+          <ul>
+          <li>
+            <a href="/docs/reference/main/revparse/git_revision_range_dispose.html" className="apiLink functionLink">git_revision_range_dispose</a>
+          </li>
+          </ul>
+        </div>
+        <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
+        <div class="apiVersions structVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced structVersionDeltaIntroduced">
+            <a href="/docs/reference/main/revparse/git_revision_range.html" class="apiVersionLink structVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

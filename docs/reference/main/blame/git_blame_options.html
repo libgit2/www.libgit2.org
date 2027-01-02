@@ -154,17 +154,23 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
 
         <h3 class="apiSignatureHeader structSignatureHeader">Signature</h3>
         <div class="apiSignatureLink structSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L95" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L123" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature structSignature">
           typedef struct git_blame_options {
 <span class="apiSignatureMember structSignatureMember">unsigned int version</span>
 <span class="apiSignatureMember structSignatureMember">unsigned int flags</span>
 <span class="apiSignatureMember structSignatureMember">uint16_t min_match_characters</span>
-<span class="apiSignatureMember structSignatureMember">git_oid newest_commit</span>
 <span class="apiSignatureMember structSignatureMember">git_oid oldest_commit</span>
+<span class="apiSignatureMember structSignatureMember">git_oid newest_commit</span>
 <span class="apiSignatureMember structSignatureMember">size_t min_line</span>
 <span class="apiSignatureMember structSignatureMember">size_t max_line</span>
+<span class="apiSignatureMember structSignatureMember">uint16_t min_copy_characters</span>
+<span class="apiSignatureMember structSignatureMember">const char *contents_source</span>
+<span class="apiSignatureMember structSignatureMember">const git_blame_line_range *ranges</span>
+<span class="apiSignatureMember structSignatureMember">size_t ranges_len</span>
+<span class="apiSignatureMember structSignatureMember">const git_oid *oldest_commits</span>
+<span class="apiSignatureMember structSignatureMember">size_t oldest_commits_len</span>
           };
         </div>
 
@@ -200,18 +206,7 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
               min_match_characters
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The lower bound on the number of alphanumeric characters that must be detected as moving/copying within a file for it to associate those lines with the parent commit. The default value is 20.</p>  <p>This value only takes effect if any of the <code><span class="codeWord">GIT_BLAME_TRACK_COPIES_*</span></code> flags are specified.</p> 
-            </div>
-          </div>
-          <div class="apiMember structMember">
-            <div class="apiMemberType structMemberType">
-              <a href="/docs/reference/main/oid/git_oid.html" class="apiLink structLink">git_oid</a>
-            </div>
-            <div class="apiMemberName structMemberName">
-              newest_commit
-            </div>
-            <div class="apiMemberDescription structMemberDescription">
-              <p>The id of the newest commit to consider. The default is HEAD.</p> 
+              <p>The lower bound on the number of alphanumeric characters that must be detected as moving within a file for it to associate those lines with the parent commit, as <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-M</span> <span class="codeWord">&lt;num&gt;</span></code>. The default (0) is git's: 20. Lines copied from other files have their own bound, <code><span class="codeWord">min_copy_characters</span></code>.</p>  <p>This value only takes effect if any of the <code><span class="codeWord">GIT_BLAME_TRACK_COPIES_*</span></code> flags are specified.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -222,7 +217,18 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
               oldest_commit
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The id of the oldest commit to consider. The default is the first commit encountered with a NULL parent.</p> 
+              <p>The id of the oldest commit to consider; this commit and its ancestors are boundaries, where the search stops. The default is to search back to the root. This can be a tag of a commit.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/oid/git_oid.html" class="apiLink structLink">git_oid</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              newest_commit
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The id of the newest commit to consider. The default is HEAD; in that case, <a href="/docs/reference/main/blame/git_blame_file.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_file</span></code></a> also blames the uncommitted changes in the working directory. This can be a tag of a commit.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -247,6 +253,72 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
               <p>The last line in the file to blame. The default is the last line of the file.</p> 
             </div>
           </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              uint16_t
+            </div>
+            <div class="apiMemberName structMemberName">
+              min_copy_characters
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The lower bound on the number of alphanumeric characters that must be detected as copied from another file for it to associate those lines with that file, as <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-C</span> <span class="codeWord">&lt;num&gt;</span></code>. The default (0) is git's: 40.</p>  <p>This value only takes effect if one of the <code><span class="codeWord">GIT_BLAME_TRACK_COPIES_SAME_COMMIT_*</span></code> or <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_TRACK_COPIES_ANY_COMMIT_COPIES" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_TRACK_COPIES_ANY_COMMIT_COPIES</span></code></a> flags is specified.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              const char *
+            </div>
+            <div class="apiMemberName structMemberName">
+              contents_source
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The name of the file that the contents given to <a href="/docs/reference/main/blame/git_blame_file_from_buffer.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_file_from_buffer</span></code></a> were read from, or &quot;standard input&quot;. If this is set, uncommitted lines are described like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">--contents</span></code> describes them: as from an external file, with this name in their summary. The default (NULL) describes them as not committed yet.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/blame/git_blame_line_range.html" class="apiLink structLink">const git_blame_line_range *</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              ranges
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The ranges of lines in the file to blame, in any order; they may overlap. It is an error for a range to start after the end of the file, or to use this with <code><span class="codeWord">min_line</span></code> or <code><span class="codeWord">max_line</span></code>. The default is to blame the whole file.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              size_t
+            </div>
+            <div class="apiMemberName structMemberName">
+              ranges_len
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The number of <code><span class="codeWord">ranges</span></code>.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/oid/git_oid.html" class="apiLink structLink">const git_oid *</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              oldest_commits
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The ids of the oldest commits to consider, when there are several; each is like <code><span class="codeWord">oldest_commit</span></code>. It is an error to use this with <code><span class="codeWord">oldest_commit</span></code>.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              size_t
+            </div>
+            <div class="apiMemberName structMemberName">
+              oldest_commits_len
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The number of <code><span class="codeWord">oldest_commits</span></code>.</p> 
+            </div>
+          </div>
         </div>
 
         <h3 class="apiParameterToHeader structParameterToHeader">Parameter To</h3>
@@ -262,6 +334,9 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
             <a href="/docs/reference/main/blame/git_blame_file_from_buffer.html" className="apiLink functionLink">git_blame_file_from_buffer</a>
           </li>
           <li>
+            <a href="/docs/reference/main/blame/git_blame_file_from_disk.html" className="apiLink functionLink">git_blame_file_from_disk</a>
+          </li>
+          <li>
             <a href="/docs/reference/main/deprecated/git_blame_init_options.html" className="apiLink functionLink">git_blame_init_options</a>
           </li>
           </ul>
@@ -269,7 +344,7 @@ use <a href="/docs/reference/main/blame/git_blame_options_init.html" class="apiL
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/blame/git_blame_options.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">

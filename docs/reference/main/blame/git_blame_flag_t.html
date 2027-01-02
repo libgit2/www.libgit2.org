@@ -173,7 +173,7 @@ layout: default
               (1 << 0)
             </div>
             <div class="apiMemberDescription enumMemberDescription">
-              <p>Track lines that have moved within a file (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-M</span></code>).</p>  <p>This is not yet implemented and reserved for future use.</p> 
+              <p>Track lines that have moved within a file (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-M</span></code>).</p> 
             </div>
           </div>
           <div class="apiMember enumMember">
@@ -184,7 +184,7 @@ layout: default
               (1 << 1)
             </div>
             <div class="apiMemberDescription enumMemberDescription">
-              <p>Track lines that have moved across files in the same commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-C</span></code>).</p>  <p>This is not yet implemented and reserved for future use.</p> 
+              <p>Track lines that have moved across files in the same commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-C</span></code>): lines copied from files that the commit modified or deleted. Implies SAME_FILE.</p> 
             </div>
           </div>
           <div class="apiMember enumMember">
@@ -195,7 +195,7 @@ layout: default
               (1 << 2)
             </div>
             <div class="apiMemberDescription enumMemberDescription">
-              <p>Track lines that have been copied from another file that exists in the same commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-CC</span></code>). Implies SAME_FILE.</p>  <p>This is not yet implemented and reserved for future use.</p> 
+              <p>Track lines that have been copied from another file that exists in the same commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-CC</span></code>): as SAME_COMMIT_MOVES, and in the commit that created the file, lines copied from any file. Implies SAME_COMMIT_MOVES.</p> 
             </div>
           </div>
           <div class="apiMember enumMember">
@@ -206,7 +206,7 @@ layout: default
               (1 << 3)
             </div>
             <div class="apiMemberDescription enumMemberDescription">
-              <p>Track lines that have been copied from another file that exists in <em>any</em> commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-CCC</span></code>). Implies SAME_COMMIT_COPIES.</p>  <p>This is not yet implemented and reserved for future use.</p> 
+              <p>Track lines that have been copied from another file that exists in <em>any</em> commit (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">-CCC</span></code>): lines copied from any file, in every commit. Implies SAME_COMMIT_COPIES.</p> 
             </div>
           </div>
           <div class="apiMember enumMember">
@@ -242,11 +242,44 @@ layout: default
               <p>Ignore whitespace differences</p> 
             </div>
           </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_BLAME_ROOT_NOT_BOUNDARY
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              (1 << 7)
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Do not treat root commits as boundaries (like <code><span class="codeWord">git</span> <span class="codeWord">blame</span> <span class="codeWord">--root</span></code>). A root commit is still a boundary if it is <code><span class="codeWord">oldest_commit</span></code> or one of its ancestors.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_BLAME_DISABLE_FILTERS
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              (1 << 8)
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Do not filter the contents given to <a href="/docs/reference/main/blame/git_blame_file_from_buffer.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_file_from_buffer</span></code></a> or <a href="/docs/reference/main/blame/git_blame_file_from_disk.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_file_from_disk</span></code></a>. By default, they are filtered as if the file were being added to the repository, converting line endings for example. A blame made by <a href="/docs/reference/main/blame/git_blame_update_from_buffer.html" class="apiLink functionLink"><code><span class="codeWord">git_blame_update_from_buffer</span></code></a> uses the setting of its <code><span class="codeWord">base</span></code>.</p> 
+            </div>
+          </div>
+          <div class="apiMember enumMember">
+            <div class="apiMemberName enumMemberName">
+              GIT_BLAME_RAW_TEXT
+            </div>
+            <div class="apiMemberValue enumMemberValue">
+              (1 << 9)
+            </div>
+            <div class="apiMemberDescription enumMemberDescription">
+              <p>Do not convert the signatures and summaries of commits to UTF-8; leave them as they are in the commit. With <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_USE_MAILMAP" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_USE_MAILMAP</span></code></a>, names that are not in UTF-8 may not match the mailmap.</p> 
+            </div>
+          </div>
         </div>
         <h3 class="apiVersionsHeader enumVersionsHeader">Versions</h3>
         <div class="apiVersions enumVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged enumVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged enumVersionDeltaChanged">
             <a href="/docs/reference/main/blame/git_blame_flag_t.html" class="apiVersionLink enumVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged enumVersionDeltaUnchanged">

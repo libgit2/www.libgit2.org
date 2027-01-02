@@ -1,0 +1,99 @@
+---
+title: git_linespec (libgit2 main)
+layout: default
+---
+
+      <div class="api object">
+        <div class="apiBreadcrumb objectBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/linespec/index.html">linespec</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader objectHeader">
+          <h2 class="apiName objectName">git_linespec</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea objectHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox objectHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults objectHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect objectHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/linespec/git_linespec.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription objectDescription">
+        <p>A parsed line specification, as given to the <code><span class="codeWord">-L</span></code> option of <code><span class="codeWord">git</span> <span class="codeWord">blame</span></code>
+and <code><span class="codeWord">git</span> <span class="codeWord">log</span></code>. One of:</p>
+
+        <p>[
+&lt;start&gt;][,[
+&lt;end&gt;]][:
+&lt;path&gt;]
+[^]:
+&lt;funcname&gt;[:
+&lt;path&gt;]</p>
+
+        <p><code><span class="codeWord"></span> <span class="codeWord">&lt;start&gt;</span></code> is a line number, <code><span class="codeWord">/regex/</span></code> (searching forward from the
+anchor given to <code><span class="codeWord">git_linespec_resolve</span></code>), or <code><span class="codeWord">^/regex/</span></code> (searching from
+the beginning of the file). It defaults to the first line.</p>
+
+        <p><code><span class="codeWord"></span> <span class="codeWord">&lt;end&gt;</span></code> is a line number, <code><span class="codeWord">/regex/</span></code> (searching from the line after
+<code><span class="codeWord"></span> <span class="codeWord">&lt;start&gt;</span></code>), <code><span class="codeWord">+</span> <span class="codeWord">&lt;n&gt;</span></code> (<code><span class="codeWord">n</span></code> lines beginning at <code><span class="codeWord"></span> <span class="codeWord">&lt;start&gt;</span></code>), or <code><span class="codeWord">-</span> <span class="codeWord">&lt;n&gt;</span></code> (<code><span class="codeWord">n</span></code>
+lines ending at <code><span class="codeWord"></span> <span class="codeWord">&lt;start&gt;</span></code>). It defaults to the last line.</p>
+
+        <p><code><span class="codeWord"></span> <span class="codeWord">&lt;funcname&gt;</span></code> is a regex matching a function's heading. The range is from
+that heading until the next one. A leading <code><span class="codeWord">^</span></code> searches from the
+beginning of the file instead of from the anchor.</p>
+
+        <p>Regexes are POSIX basic regular expressions. A <code><span class="codeWord">/</span></code> within a
+<code><span class="codeWord">/regex/</span></code> or a <code><span class="codeWord">:</span></code> within a <code><span class="codeWord"></span> <span class="codeWord">&lt;funcname&gt;</span></code> must be escaped with a
+backslash.</p>
+
+        </div>
+
+        <h3 class="apiSignatureHeader objectSignatureHeader">Signature</h3>
+        <div class="apiSignatureLink objectSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/linespec.h#L45" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiSignature objectSignature">
+          typedef struct git_linespec git_linespec
+        </div>
+
+        <h3 class="apiParameterToHeader objectParameterToHeader">Parameter To</h3>
+        <div class="apiParameterTo objectParameterTo">
+          <ul>
+          <li>
+            <a href="/docs/reference/main/linespec/git_linespec_parse.html" className="apiLink functionLink">git_linespec_parse</a>
+          </li>
+          <li>
+            <a href="/docs/reference/main/linespec/git_linespec_path.html" className="apiLink functionLink">git_linespec_path</a>
+          </li>
+          <li>
+            <a href="/docs/reference/main/linespec/git_linespec_resolve_from_blob.html" className="apiLink functionLink">git_linespec_resolve_from_blob</a>
+          </li>
+          <li>
+            <a href="/docs/reference/main/linespec/git_linespec_resolve_from_buffer.html" className="apiLink functionLink">git_linespec_resolve_from_buffer</a>
+          </li>
+          <li>
+            <a href="/docs/reference/main/linespec/git_linespec_free.html" className="apiLink functionLink">git_linespec_free</a>
+          </li>
+          </ul>
+        </div>
+        <h3 class="apiVersionsHeader objectVersionsHeader">Versions</h3>
+        <div class="apiVersions objectVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced objectVersionDeltaIntroduced">
+            <a href="/docs/reference/main/linespec/git_linespec.html" class="apiVersionLink structVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

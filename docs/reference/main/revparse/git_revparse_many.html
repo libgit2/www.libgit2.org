@@ -1,0 +1,143 @@
+---
+title: git_revparse_many (libgit2 main)
+layout: default
+---
+
+      <div class="api function">
+        <div class="apiBreadcrumb functionBreadcrumb">
+          <ul>
+            <li><a href="/docs/reference/main/index.html">API Documentation</a></li>
+            <li><a href="/docs/reference/main/revparse/index.html">revparse</a></li>
+          </ul>
+        </div>
+        <div class="apiHeader functionHeader">
+          <h2 class="apiName functionName">git_revparse_many</h2>
+
+           <script src="/js/minisearch.js"></script>
+           <script src="/js/search.js"></script>
+           <div class="headerSearchArea functionHeaderSearchArea" id="headersearcharea">
+             <input class="headerSearchBox functionHeaderSearchBox" id="headersearchbox" placeholder="Search..." onInput="handleSearchSuggest({ version: 'main' })" onFocusIn="handleSearchSuggest({ version: 'main' })" onKeyUp="if (event.code === 'Enter') { submitSearch({ version: 'main' }); }"/>
+             <div class="headerSearchResults functionHeaderSearchResults" id="headersearchresults">
+             </div>
+           </div>
+
+          <div class="apiHeaderVersionSelect functionHeaderVersionSelect">
+            <span>Version:</span>
+            <select onChange="window.location.href = this.value">
+              <option value="/docs/reference/main/revparse/git_revparse_many.html" selected>main</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="apiDescription functionDescription">
+        <p>Parse a list of revisions into the commits to include and exclude, like
+the arguments to <code><span class="codeWord">git</span> <span class="codeWord">log</span></code>. Each revision is one of:</p>
+
+        <ul>
+<li><code><span class="codeWord">A</span></code>, which includes a commit</li>
+<li><code><span class="codeWord">^A</span></code>, which excludes a commit</li>
+<li><code><span class="codeWord">A..B</span></code>, which excludes <code><span class="codeWord">A</span></code> and includes <code><span class="codeWord">B</span></code></li>
+<li><code><span class="codeWord">A...B</span></code>, which includes both, and excludes their merge bases</li>
+</ul>
+
+        <p>Tags are resolved to the commits that they point to. A commit that is
+both included and excluded is only in <code><span class="codeWord">exclude</span></code>.</p>
+
+        </div>
+
+        <h3 class="apiSeeHeader functionSeeHeader">See</h3>
+        <div class="apiSee functionSee">
+          <ul>
+          <li>
+            <a href="/docs/reference/main/revparse/git_revparse.html" className="apiLink functionLink">git_revparse</a>
+          </li>
+          </ul>
+        </div>
+
+        <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
+        <div class="apiSignatureLink functionSignatureLink">
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/revparse.h#L149" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="apiSignature functionSignature">
+          int git_revparse_many(<span class="apiSignatureParameter functionSignatureParameter">git_revision_range *out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">const char **specs</span>, <span class="apiSignatureParameter functionSignatureParameter">size_t specs_len</span>);
+        </div>
+
+        <h3 class="apiParametersHeader functionParametersHeader">Parameters</h3>
+        <div class="apiParameters functionParameters">
+          <div class="apiParameter functionParameter apiParameterOut functionParameterOut">
+            <div class="apiParameterType functionParameterType">
+              <a href="/docs/reference/main/revparse/git_revision_range.html" class="apiLink structLink">git_revision_range *</a>
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionOut functionParameterDirectionOut">
+              Out
+            </div>
+            <div class="apiParameterName functionParameterName">
+              out
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>the commits to include and exclude</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              <a href="/docs/reference/main/repository/git_repository.html" class="apiLink objectLink">git_repository *</a>
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              repo
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>the repository to search in</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              const char **
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              specs
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>the revisions to parse</p> 
+            </div>
+          </div>
+          <div class="apiParameter functionParameter apiParameterIn functionParameterIn">
+            <div class="apiParameterType functionParameterType">
+              size_t
+            </div>
+            <div class="apiParameterDirection functionParameterDirection apiParameterDirectionIn functionParameterDirectionIn">
+              In
+            </div>
+            <div class="apiParameterName functionParameterName">
+              specs_len
+            </div>
+            <div class="apiParameterDescription functionParameterDescription">
+              <p>the number of revisions</p> 
+            </div>
+          </div>
+        </div>
+
+        <h3 class="apiReturnHeader functionReturnHeader">Returns</h3>
+        <div class="apiReturn functionReturn">
+          <div class="apiReturnType functionReturnType">
+            int
+          </div>
+          <div class="apiReturnDescription functionReturnDescription">
+            <p>0 on success, GIT_EINVALIDSPEC, GIT_ENOTFOUND, GIT_EAMBIGUOUS or an error code</p> 
+          </div>
+        </div>
+        <h3 class="apiVersionsHeader functionVersionsHeader">Versions</h3>
+        <div class="apiVersions functionVersions">
+          <ul>
+          <li class="apiVersionDeltaIntroduced functionVersionDeltaIntroduced">
+            <a href="/docs/reference/main/revparse/git_revparse_many.html" class="apiVersionLink functionVersionLink">main</a>
+          </li>
+          </ul>
+        </div>
+      </div>

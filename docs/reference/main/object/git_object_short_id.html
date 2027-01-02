@@ -146,7 +146,8 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Get a short abbreviated OID string for the object</p>
 
-        <p>This starts at the &quot;core.abbrev&quot; length (default 7 characters) and
+        <p>This starts at the &quot;core.abbrev&quot; length (by default, at least 7
+characters, and more in repositories with many packed objects) and
 iteratively extends to a longer string if that length is ambiguous.
 The result will be unambiguous (at least until new objects are added to
 the repository).</p>
@@ -155,7 +156,7 @@ the repository).</p>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/object.h#L123" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/object.h#L124" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_object_short_id(<span class="apiSignatureParameter functionSignatureParameter">git_buf *out</span>, <span class="apiSignatureParameter functionSignatureParameter">const git_object *obj</span>);

@@ -167,6 +167,16 @@ change was made.</p>
         <div class="apiList structList">
           <div class="apiListItem structListItem">
             <div class="apiListName structListName">
+              <a href="/docs/reference/main/blame/git_blame_line_range.html">
+                git_blame_line_range
+              </a>
+            </div>
+            <div class="apiListItemDescription structListItemDescription">
+              <p>A range of lines in a file</p> 
+            </div>
+          </div>
+          <div class="apiListItem structListItem">
+            <div class="apiListName structListName">
               <a href="/docs/reference/main/blame/git_blame_options.html">
                 git_blame_options
               </a>
@@ -192,7 +202,7 @@ change was made.</p>
               </a>
             </div>
             <div class="apiListItemDescription structListItemDescription">
-              <p>Structure that represents a line in a blamed file</p> 
+              <p>Structure that represents a line in a blamed file include the newline.</p> 
             </div>
           </div>
         </div>
@@ -231,6 +241,16 @@ change was made.</p>
             </div>
             <div class="apiListItemDescription enumListItemDescription">
               <p>Flags for indicating option behavior for git_blame APIs</p> 
+            </div>
+          </div>
+          <div class="apiListItem enumListItem">
+            <div class="apiListName enumListName">
+              <a href="/docs/reference/main/blame/git_blame_hunk_status_t.html">
+                git_blame_hunk_status_t
+              </a>
+            </div>
+            <div class="apiListItemDescription enumListItemDescription">
+              <p>Whether a blame hunk was found in a commit</p> 
             </div>
           </div>
         </div>
@@ -344,17 +364,27 @@ change was made.</p>
               </a>
             </div>
             <div class="apiListItemDescription functionListItemDescription">
-              <p>Get the blame for a single file in the repository, using the specified buffer contents as the uncommitted changes of the file (the working directory contents)</p> 
+              <p>Get the blame for a single file in the repository, using the specified buffer contents as the uncommitted changes of the file (the working directory contents) added to the repository, unless <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_DISABLE_FILTERS" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_DISABLE_FILTERS</span></code></a> is set.</p> 
             </div>
           </div>
           <div class="apiListItem functionListItem">
             <div class="apiListName functionListName">
-              <a href="/docs/reference/main/blame/git_blame_buffer.html">
-                git_blame_buffer
+              <a href="/docs/reference/main/blame/git_blame_file_from_disk.html">
+                git_blame_file_from_disk
               </a>
             </div>
             <div class="apiListItemDescription functionListItemDescription">
-              <p>Get blame data for a file that has been modified in memory parameter is a pre-calculated blame for the in-odb history of the file. This means that once a file blame is completed (which can be expensive), updating the buffer blame is very fast.</p> 
+              <p>Get the blame for a single file in the repository, using the contents of a file on disk as the uncommitted changes of the file can be anywhere; it does not need to be in the working directory.</p> 
+            </div>
+          </div>
+          <div class="apiListItem functionListItem">
+            <div class="apiListName functionListName">
+              <a href="/docs/reference/main/blame/git_blame_update_from_buffer.html">
+                git_blame_update_from_buffer
+              </a>
+            </div>
+            <div class="apiListItemDescription functionListItemDescription">
+              <p>Get blame data for a file that has been modified in memory, using an existing blame of the file instead of walking its history again</p> 
             </div>
           </div>
           <div class="apiListItem functionListItem">

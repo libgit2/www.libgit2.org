@@ -147,11 +147,19 @@ layout: default
         <div class="apiDescription functionDescription">
         <p>Get the blame for a single file in the repository.</p>
 
+        <p>If there is no <code><span class="codeWord">newest_commit</span></code> in the options, this blames the file in
+the working directory, which must exist. Lines that have changed since
+HEAD have the status <a href="/docs/reference/main/blame/git_blame_hunk_status_t.html#GIT_BLAME_HUNK_UNCOMMITTED" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_HUNK_UNCOMMITTED</span></code></a>. In a bare repository,
+this blames the file in HEAD.</p>
+
+        <p>When <code><span class="codeWord">core.symlinks</span></code> is false, a regular file that is a symlink in the
+index is blamed as that symlink. Core git blames it as a new file.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L334" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L460" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           int git_blame_file(<span class="apiSignatureParameter functionSignatureParameter">git_blame **out</span>, <span class="apiSignatureParameter functionSignatureParameter">git_repository *repo</span>, <span class="apiSignatureParameter functionSignatureParameter">const char *path</span>, <span class="apiSignatureParameter functionSignatureParameter">git_blame_options *options</span>);

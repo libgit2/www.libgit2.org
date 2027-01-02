@@ -147,11 +147,17 @@ layout: default
         <div class="apiDescription structDescription">
         <p>Structure that represents a blame hunk.</p>
 
+        <p>The signatures and the summary are converted to UTF-8 from the encoding
+that the commit names. If a commit's text cannot be converted, because
+its encoding is unknown, it is not valid, or libgit2 was built without
+internationalization support, then it is left as it is in the commit.
+Nothing is converted if <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_RAW_TEXT" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_RAW_TEXT</span></code></a> is set.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader structSignatureHeader">Signature</h3>
         <div class="apiSignatureLink structSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L157" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/blame.h#L254" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature structSignature">
           typedef struct git_blame_hunk {
@@ -167,6 +173,9 @@ layout: default
 <span class="apiSignatureMember structSignatureMember">git_signature *orig_committer</span>
 <span class="apiSignatureMember structSignatureMember">const char *summary</span>
 <span class="apiSignatureMember structSignatureMember">char boundary</span>
+<span class="apiSignatureMember structSignatureMember">git_blame_hunk_status_t status</span>
+<span class="apiSignatureMember structSignatureMember">git_oid previous_commit_id</span>
+<span class="apiSignatureMember structSignatureMember">const char *previous_path</span>
           };
         </div>
 
@@ -191,7 +200,7 @@ layout: default
               final_commit_id
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The OID of the commit where this line was last changed.</p> 
+              <p>The OID of the commit where this line was last changed. This is zero unless <code><span class="codeWord">status</span></code> is <a href="/docs/reference/main/blame/git_blame_hunk_status_t.html#GIT_BLAME_HUNK_COMMITTED" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_HUNK_COMMITTED</span></code></a>.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -235,7 +244,7 @@ layout: default
               orig_commit_id
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The OID of the commit where this hunk was found. This will usually be the same as <code><span class="codeWord">final_commit_id</span></code>, except when <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_TRACK_COPIES_ANY_COMMIT_COPIES" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_TRACK_COPIES_ANY_COMMIT_COPIES</span></code></a> has been specified.</p> 
+              <p>The OID of the commit where this hunk was found. This is always the same as <code><span class="codeWord">final_commit_id</span></code>: lines moved or copied from another file are blamed on the commit that last changed them there, and <code><span class="codeWord">orig_path</span></code> names that file.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -290,7 +299,7 @@ layout: default
               summary
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              
+              <p>The first line of the commit message that is not blank, or the commit's id in parentheses if there is none.</p> 
             </div>
           </div>
           <div class="apiMember structMember">
@@ -301,7 +310,40 @@ layout: default
               boundary
             </div>
             <div class="apiMemberDescription structMemberDescription">
-              <p>The 1 iff the hunk has been tracked to a boundary commit (the root, or the commit specified in git_blame_options.oldest_commit)</p> 
+              <p>1 iff the hunk has been tracked to a boundary commit: a root (unless <a href="/docs/reference/main/blame/git_blame_flag_t.html#GIT_BLAME_ROOT_NOT_BOUNDARY" class="apiLink enumLink"><code><span class="codeWord">GIT_BLAME_ROOT_NOT_BOUNDARY</span></code></a> is set), or <code><span class="codeWord">git_blame_options.oldest_commit</span></code> or one of its ancestors.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/blame/git_blame_hunk_status_t.html" class="apiLink enumLink">git_blame_hunk_status_t</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              status
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>Whether the hunk was found in a commit.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              <a href="/docs/reference/main/oid/git_oid.html" class="apiLink structLink">git_oid</a>
+            </div>
+            <div class="apiMemberName structMemberName">
+              previous_commit_id
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The parent of <code><span class="codeWord">orig_commit_id</span></code> that has the previous version of the file; for uncommitted lines, this is the commit that the blame started from. Zero if there is none.</p> 
+            </div>
+          </div>
+          <div class="apiMember structMember">
+            <div class="apiMemberType structMemberType">
+              const char *
+            </div>
+            <div class="apiMemberName structMemberName">
+              previous_path
+            </div>
+            <div class="apiMemberDescription structMemberDescription">
+              <p>The path of the file in <code><span class="codeWord">previous_commit_id</span></code>, or NULL if there is no previous commit.</p> 
             </div>
           </div>
         </div>
@@ -326,7 +368,7 @@ layout: default
         <h3 class="apiVersionsHeader structVersionsHeader">Versions</h3>
         <div class="apiVersions structVersions">
           <ul>
-          <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
+          <li class="apiVersionDeltaChanged structVersionDeltaChanged">
             <a href="/docs/reference/main/blame/git_blame_hunk.html" class="apiVersionLink structVersionLink">main</a>
           </li>
           <li class="apiVersionDeltaUnchanged structVersionDeltaUnchanged">
