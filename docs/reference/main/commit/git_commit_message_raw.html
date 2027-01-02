@@ -145,13 +145,14 @@ layout: default
 
 
         <div class="apiDescription functionDescription">
-        <p>Get the full raw message of a commit.</p>
+        <p>Get the full raw message of a commit, as it was written. This is not
+converted to UTF-8.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L121" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L134" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           const char *git_commit_message_raw(<span class="apiSignatureParameter functionSignatureParameter">const git_commit *commit</span>);

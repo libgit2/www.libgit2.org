@@ -164,11 +164,16 @@ layout: default
         <p>The returned message will be slightly prettified by removing any
 potential leading newlines.</p>
 
+        <p>The message is converted to UTF-8 from the encoding that is named in the
+commit; if it cannot be converted, it is returned as it was written, and
+<a href="/docs/reference/main/commit/git_commit_message_encoding.html" class="apiLink functionLink"><code><span class="codeWord">git_commit_message_encoding</span></code></a> is its encoding. A commit that does not
+name its encoding should be UTF-8, but this is not verified.</p>
+
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L113" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L125" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           const char *git_commit_message(<span class="apiSignatureParameter functionSignatureParameter">const git_commit *commit</span>);

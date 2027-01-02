@@ -150,17 +150,24 @@ layout: default
 
 
         <div class="apiDescription functionDescription">
-        <p>Get the encoding for the message of a commit,
-as a string representing a standard encoding name.</p>
+        <p>Get the encoding of the commit's message, author and committer, as a
+string representing a standard encoding name.</p>
 
-        <p>The encoding may be NULL if the <code><span class="codeWord">encoding</span></code> header
-in the commit is missing; in that case UTF-8 is assumed.</p>
+        <p>Commits are converted to UTF-8 when they're loaded, so this is usually
+NULL. When a commit cannot be converted, because its encoding is unknown
+or its text is not valid, then this is the encoding that is named in the
+commit, and the text is as it was written.</p>
+
+        <p>This does not describe <a href="/docs/reference/main/commit/git_commit_message_raw.html" class="apiLink functionLink"><code><span class="codeWord">git_commit_message_raw</span></code></a> or
+<a href="/docs/reference/main/commit/git_commit_raw_header.html" class="apiLink functionLink"><code><span class="codeWord">git_commit_raw_header</span></code></a>; those are never converted. To get the encoding
+that the commit was written in, use <a href="/docs/reference/main/commit/git_commit_header_field.html" class="apiLink functionLink"><code><span class="codeWord">git_commit_header_field</span></code></a> with the
+<code><span class="codeWord">encoding</span></code> field.</p>
 
         </div>
 
         <h3 class="apiSignatureHeader functionSignatureHeader">Signature</h3>
         <div class="apiSignatureLink functionSignatureLink">
-          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L102" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/libgit2/libgit2/blob/main/include/git2/commit.h#L109" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="apiSignature functionSignature">
           const char *git_commit_message_encoding(<span class="apiSignatureParameter functionSignatureParameter">const git_commit *commit</span>);
@@ -190,7 +197,7 @@ in the commit is missing; in that case UTF-8 is assumed.</p>
             const char *
           </div>
           <div class="apiReturnDescription functionReturnDescription">
-            <p>NULL, or the encoding</p> 
+            <p>NULL for UTF-8, or the encoding</p> 
           </div>
         </div>
         <h3 class="apiVersionsHeader functionVersionsHeader">Versions</h3>

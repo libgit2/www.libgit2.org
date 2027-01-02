@@ -1,7 +1,7 @@
 {
   "info": {
     "version": "main",
-    "commit": "3180db0f3dfc7991581fd5517da435b278abfd79"
+    "commit": "dfb596f6b8beab533af466aa40dc86b12453c0c8"
   },
   "groups": {
     "sys/alloc": {
@@ -5738,12 +5738,12 @@
           "name": "git_commit_message_encoding",
           "location": {
             "file": "commit.h",
-            "line": 102,
+            "line": 109,
             "column": 26
           },
           "returns": {
             "type": "const char *",
-            "comment": "NULL, or the encoding"
+            "comment": "NULL for UTF-8, or the encoding"
           },
           "params": [
             {
@@ -5754,8 +5754,9 @@
             }
           ],
           "comment": [
-            "Get the encoding for the message of a commit,\n as a string representing a standard encoding name.",
-            "The encoding may be NULL if the `encoding` header\n in the commit is missing; in that case UTF-8 is assumed."
+            "Get the encoding of the commit's message, author and committer, as a\n string representing a standard encoding name.",
+            "Commits are converted to UTF-8 when they're loaded, so this is usually\n NULL. When a commit cannot be converted, because its encoding is unknown\n or its text is not valid, then this is the encoding that is named in the\n commit, and the text is as it was written.",
+            "This does not describe `git_commit_message_raw` or\n `git_commit_raw_header`; those are never converted. To get the encoding\n that the commit was written in, use `git_commit_header_field` with the\n `encoding` field."
           ],
           "group": "commit"
         },
@@ -5764,7 +5765,7 @@
           "name": "git_commit_message",
           "location": {
             "file": "commit.h",
-            "line": 113,
+            "line": 125,
             "column": 26
           },
           "returns": {
@@ -5781,7 +5782,8 @@
           ],
           "comment": [
             "Get the full message of a commit.",
-            "The returned message will be slightly prettified by removing any\n potential leading newlines."
+            "The returned message will be slightly prettified by removing any\n potential leading newlines.",
+            "The message is converted to UTF-8 from the encoding that is named in the\n commit; if it cannot be converted, it is returned as it was written, and\n `git_commit_message_encoding` is its encoding. A commit that does not\n name its encoding should be UTF-8, but this is not verified."
           ],
           "group": "commit"
         },
@@ -5790,7 +5792,7 @@
           "name": "git_commit_message_raw",
           "location": {
             "file": "commit.h",
-            "line": 121,
+            "line": 134,
             "column": 26
           },
           "returns": {
@@ -5806,7 +5808,7 @@
             }
           ],
           "comment": [
-            "Get the full raw message of a commit."
+            "Get the full raw message of a commit, as it was written. This is not\n converted to UTF-8."
           ],
           "group": "commit"
         },
@@ -5815,7 +5817,7 @@
           "name": "git_commit_summary",
           "location": {
             "file": "commit.h",
-            "line": 132,
+            "line": 145,
             "column": 26
           },
           "returns": {
@@ -5841,7 +5843,7 @@
           "name": "git_commit_body",
           "location": {
             "file": "commit.h",
-            "line": 145,
+            "line": 158,
             "column": 26
           },
           "returns": {
@@ -5867,7 +5869,7 @@
           "name": "git_commit_time",
           "location": {
             "file": "commit.h",
-            "line": 153,
+            "line": 166,
             "column": 24
           },
           "returns": {
@@ -5892,7 +5894,7 @@
           "name": "git_commit_time_offset",
           "location": {
             "file": "commit.h",
-            "line": 161,
+            "line": 174,
             "column": 17
           },
           "returns": {
@@ -5917,7 +5919,7 @@
           "name": "git_commit_committer",
           "location": {
             "file": "commit.h",
-            "line": 169,
+            "line": 183,
             "column": 35
           },
           "returns": {
@@ -5933,7 +5935,7 @@
             }
           ],
           "comment": [
-            "Get the committer of a commit."
+            "Get the committer of a commit. The name and email address are converted\n to UTF-8, like `git_commit_message`."
           ],
           "group": "commit"
         },
@@ -5942,7 +5944,7 @@
           "name": "git_commit_author",
           "location": {
             "file": "commit.h",
-            "line": 177,
+            "line": 192,
             "column": 35
           },
           "returns": {
@@ -5958,7 +5960,7 @@
             }
           ],
           "comment": [
-            "Get the author of a commit."
+            "Get the author of a commit. The name and email address are converted to\n UTF-8, like `git_commit_message`."
           ],
           "group": "commit"
         },
@@ -5967,7 +5969,7 @@
           "name": "git_commit_committer_with_mailmap",
           "location": {
             "file": "commit.h",
-            "line": 194,
+            "line": 207,
             "column": 17
           },
           "returns": {
@@ -5996,7 +5998,7 @@
           ],
           "comment": [
             "Get the committer of a commit, using the mailmap to map names and email\n addresses to canonical real names and email addresses.",
-            "The signature is converted to UTF-8 before it's looked up in the mailmap,\n which should also be UTF-8. If the commit's text cannot be converted then\n the signature is used as it is.",
+            "The mailmap should be UTF-8, since commits are converted to UTF-8.",
             "Call `git_signature_free` to free the signature."
           ],
           "group": "commit"
@@ -6006,7 +6008,7 @@
           "name": "git_commit_author_with_mailmap",
           "location": {
             "file": "commit.h",
-            "line": 214,
+            "line": 225,
             "column": 17
           },
           "returns": {
@@ -6035,7 +6037,7 @@
           ],
           "comment": [
             "Get the author of a commit, using the mailmap to map names and email\n addresses to canonical real names and email addresses.",
-            "The signature is converted to UTF-8 before it's looked up in the mailmap,\n which should also be UTF-8. If the commit's text cannot be converted then\n the signature is used as it is.",
+            "The mailmap should be UTF-8, since commits are converted to UTF-8.",
             "Call `git_signature_free` to free the signature."
           ],
           "group": "commit"
@@ -6045,7 +6047,7 @@
           "name": "git_commit_raw_header",
           "location": {
             "file": "commit.h",
-            "line": 225,
+            "line": 237,
             "column": 26
           },
           "returns": {
@@ -6061,7 +6063,7 @@
             }
           ],
           "comment": [
-            "Get the full raw text of the commit header."
+            "Get the full raw text of the commit header, as it was written. This is\n not converted to UTF-8."
           ],
           "group": "commit"
         },
@@ -6070,7 +6072,7 @@
           "name": "git_commit_tree",
           "location": {
             "file": "commit.h",
-            "line": 234,
+            "line": 246,
             "column": 17
           },
           "returns": {
@@ -6101,7 +6103,7 @@
           "name": "git_commit_tree_id",
           "location": {
             "file": "commit.h",
-            "line": 244,
+            "line": 256,
             "column": 29
           },
           "returns": {
@@ -6126,7 +6128,7 @@
           "name": "git_commit_parentcount",
           "location": {
             "file": "commit.h",
-            "line": 252,
+            "line": 264,
             "column": 26
           },
           "returns": {
@@ -6151,7 +6153,7 @@
           "name": "git_commit_parent",
           "location": {
             "file": "commit.h",
-            "line": 262,
+            "line": 274,
             "column": 17
           },
           "returns": {
@@ -6188,7 +6190,7 @@
           "name": "git_commit_parent_id",
           "location": {
             "file": "commit.h",
-            "line": 276,
+            "line": 288,
             "column": 29
           },
           "returns": {
@@ -6219,7 +6221,7 @@
           "name": "git_commit_nth_gen_ancestor",
           "location": {
             "file": "commit.h",
-            "line": 294,
+            "line": 306,
             "column": 17
           },
           "returns": {
@@ -6257,7 +6259,7 @@
           "name": "git_commit_header_field",
           "location": {
             "file": "commit.h",
-            "line": 309,
+            "line": 321,
             "column": 17
           },
           "returns": {
@@ -6294,7 +6296,7 @@
           "name": "git_commit_extract_signature",
           "location": {
             "file": "commit.h",
-            "line": 330,
+            "line": 342,
             "column": 17
           },
           "returns": {
@@ -6358,7 +6360,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 334,
+            "line": 346,
             "column": 9
           },
           "group": "commit"
@@ -6373,7 +6375,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 340,
+            "line": 352,
             "column": 34
           },
           "group": "commit",
@@ -6387,7 +6389,7 @@
           "name": "git_commitbuilder_add_header",
           "location": {
             "file": "commit.h",
-            "line": 350,
+            "line": 362,
             "column": 17
           },
           "returns": {
@@ -6428,7 +6430,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 369,
+            "line": 381,
             "column": 26
           },
           "params": [
@@ -6537,7 +6539,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 382,
+            "line": 394,
             "column": 9
           },
           "subkind": "options",
@@ -6558,7 +6560,7 @@
           "name": "GIT_COMMIT_CREATE_OPTIONS_VERSION",
           "location": {
             "file": "commit.h",
-            "line": 418,
+            "line": 430,
             "column": 9
           },
           "value": "1",
@@ -6570,7 +6572,7 @@
           "name": "GIT_COMMIT_CREATE_OPTIONS_INIT",
           "location": {
             "file": "commit.h",
-            "line": 421,
+            "line": 433,
             "column": 9
           },
           "value": "{ GIT_COMMIT_CREATE_OPTIONS_VERSION }",
@@ -6582,7 +6584,7 @@
           "name": "git_commit_create_options_init",
           "location": {
             "file": "commit.h",
-            "line": 434,
+            "line": 446,
             "column": 17
           },
           "returns": {
@@ -6614,7 +6616,7 @@
           "name": "git_commit_create_from_stage",
           "location": {
             "file": "commit.h",
-            "line": 450,
+            "line": 462,
             "column": 17
           },
           "returns": {
@@ -6711,7 +6713,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 463,
+            "line": 475,
             "column": 9
           },
           "subkind": "options",
@@ -6729,7 +6731,7 @@
           "name": "GIT_COMMIT_CREATE_EXT_OPTIONS_VERSION",
           "location": {
             "file": "commit.h",
-            "line": 495,
+            "line": 507,
             "column": 9
           },
           "value": "1",
@@ -6741,7 +6743,7 @@
           "name": "GIT_COMMIT_CREATE_EXT_OPTIONS_INIT",
           "location": {
             "file": "commit.h",
-            "line": 498,
+            "line": 510,
             "column": 9
           },
           "value": "{ GIT_COMMIT_CREATE_EXT_OPTIONS_VERSION }",
@@ -6753,7 +6755,7 @@
           "name": "git_commit_create_ext_options_init",
           "location": {
             "file": "commit.h",
-            "line": 512,
+            "line": 524,
             "column": 17
           },
           "returns": {
@@ -6785,7 +6787,7 @@
           "name": "git_commit_create_ext",
           "location": {
             "file": "commit.h",
-            "line": 541,
+            "line": 553,
             "column": 17
           },
           "returns": {
@@ -6860,7 +6862,7 @@
           "name": "git_commit_create",
           "location": {
             "file": "commit.h",
-            "line": 600,
+            "line": 612,
             "column": 17
           },
           "returns": {
@@ -6940,7 +6942,7 @@
           "name": "git_commit_create_v",
           "location": {
             "file": "commit.h",
-            "line": 657,
+            "line": 669,
             "column": 17
           },
           "returns": {
@@ -7016,7 +7018,7 @@
           "name": "git_commit_create_from_tree",
           "location": {
             "file": "commit.h",
-            "line": 681,
+            "line": 693,
             "column": 17
           },
           "returns": {
@@ -7066,7 +7068,7 @@
           "name": "git_commit_amend_from_stage",
           "location": {
             "file": "commit.h",
-            "line": 698,
+            "line": 710,
             "column": 17
           },
           "returns": {
@@ -7109,7 +7111,7 @@
           "name": "git_commit_amend_from_tree",
           "location": {
             "file": "commit.h",
-            "line": 714,
+            "line": 726,
             "column": 17
           },
           "returns": {
@@ -7158,7 +7160,7 @@
           "name": "git_commit_amend",
           "location": {
             "file": "commit.h",
-            "line": 777,
+            "line": 789,
             "column": 17
           },
           "returns": {
@@ -7230,7 +7232,7 @@
           "name": "git_commit_create_buffer",
           "location": {
             "file": "commit.h",
-            "line": 822,
+            "line": 834,
             "column": 17
           },
           "returns": {
@@ -7304,7 +7306,7 @@
           "name": "git_commit_create_with_signature",
           "location": {
             "file": "commit.h",
-            "line": 849,
+            "line": 861,
             "column": 17
           },
           "returns": {
@@ -7354,7 +7356,7 @@
           "name": "git_commit_dup",
           "location": {
             "file": "commit.h",
-            "line": 864,
+            "line": 876,
             "column": 17
           },
           "returns": {
@@ -7389,7 +7391,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 892,
+            "line": 904,
             "column": 15
           },
           "params": [
@@ -7474,7 +7476,7 @@
           ],
           "location": {
             "file": "commit.h",
-            "line": 904,
+            "line": 916,
             "column": 16
           },
           "group": "commit",
@@ -7488,7 +7490,7 @@
           "name": "git_commitarray_dispose",
           "location": {
             "file": "commit.h",
-            "line": 919,
+            "line": 931,
             "column": 18
           },
           "returns": {
